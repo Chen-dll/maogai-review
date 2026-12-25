@@ -39,6 +39,7 @@ export const TeacherFocus: React.FC<TeacherFocusProps> = ({
   const [partFilter, setPartFilter] = useState<'all' | 'mao' | 'zhongte' | 'unchecked'>('all');
   const [query, setQuery] = useState('');
   const [clozeMode, setClozeMode] = useState(false);
+  const [revealedCardIds, setRevealedCardIds] = useState<Record<string, boolean>>({});
   const [expandedNoteId, setExpandedNoteId] = useState<string | null>(null);
   const [maskSprint, setMaskSprint] = useState(false);
   const [revealedSprint, setRevealedSprint] = useState<Record<string, boolean>>({});
@@ -48,6 +49,10 @@ export const TeacherFocus: React.FC<TeacherFocusProps> = ({
   useEffect(() => {
     setSubTab(initialSubTab);
   }, [initialSubTab]);
+
+  useEffect(() => {
+    setRevealedCardIds({});
+  }, [clozeMode]);
 
   const audioPaper = useMemo(
     () => ALL_PAPERS.find((p) => p.id === 'audio-focus') ?? ALL_PAPERS[0],
@@ -106,6 +111,7 @@ export const TeacherFocus: React.FC<TeacherFocusProps> = ({
 
   const renderPageNoteCard = (note: TeacherPageNote) => {
     const isChecked = checkedNoteIds.includes(note.id);
+    const isCardRevealed = Boolean(revealedCardIds[note.id]);
     const relQs = note.relatedKpId ? (questionsByKp[note.relatedKpId] ?? []).slice(0, 6) : [];
     const isExpanded = expandedNoteId === note.id;
 
@@ -121,9 +127,9 @@ export const TeacherFocus: React.FC<TeacherFocusProps> = ({
         }`}
       >
         <div className="flex flex-wrap items-start justify-between gap-2.5">
-          <div className="space-y-1">
+          <div className="min-w-0 flex-1 space-y-1">
             <div className="flex flex-wrap items-center gap-1.5 text-xs">
-              <span className="rounded-md bg-[#B91C1C] px-2 py-0.5 font-mono font-bold text-white">
+              <span className="max-w-full break-words rounded-md bg-[#B91C1C] px-2 py-0.5 font-mono font-bold text-white">
                 {note.page}
               </span>
               <span className="rounded-md bg-[#1E3A5F]/10 px-2 py-0.5 font-semibold text-[#1E3A5F]">
@@ -144,7 +150,7 @@ export const TeacherFocus: React.FC<TeacherFocusProps> = ({
                 </span>
               )}
             </div>
-            <h3 className="text-base font-bold text-[#1F2329]">{note.title}</h3>
+            <h3 className="text-base font-bold leading-snug text-[#1F2329]">{note.title}</h3>
           </div>
 
           <button
@@ -161,21 +167,47 @@ export const TeacherFocus: React.FC<TeacherFocusProps> = ({
         </div>
 
         {/* 老师勾画教材原句（默认红笔荧光标重点，支持一键挖空） */}
-        <div className="mt-3 rounded-xl bg-[#FAF8F5] p-3.5 text-sm leading-7 text-[#292524]">
-          <HighlightClozeText text={note.content} keywords={note.keywords} clozeMode={clozeMode} />
+        <div className="mt-3 rounded-xl bg-[#FAF8F5] p-3.5 text-[15px] leading-7 text-[#292524] sm:text-sm">
+          <HighlightClozeText
+            text={note.content}
+            keywords={note.keywords}
+            clozeMode={clozeMode}
+            forceReveal={isCardRevealed}
+          />
         </div>
 
-        {/* 核心考点关键词胶囊 */}
-        <div className="mt-2.5 flex flex-wrap gap-1.5">
-          {note.keywords.map((kw) => (
-            <span
-              key={kw}
-              className="rounded-md border border-[#F5C2C2] bg-[#FEF2F2] px-2 py-0.5 text-xs font-bold text-[#991B1B]"
-            >
-              {clozeMode ? '•••' : kw}
+        {/* 阅读模式显示红字关键词胶囊；挖空模式显示单卡一键揭晓控制条（防止误点静态 •••） */}
+        {clozeMode ? (
+          <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-dashed border-[#DFB4AD] bg-[#FFF8F6] px-3 py-2 text-xs">
+            <span className="text-[#7F1D1D]">
+              轻点上方虚线遮罩逐词揭晓（共 {note.keywords.length} 处重点）
             </span>
-          ))}
-        </div>
+            <button
+              onClick={() =>
+                setRevealedCardIds((prev) => ({ ...prev, [note.id]: !prev[note.id] }))
+              }
+              className={`inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-lg px-2.5 py-1 font-semibold transition ${
+                isCardRevealed
+                  ? 'bg-[#1F2329] text-white'
+                  : 'bg-[#B91C1C] text-white hover:bg-[#991B1B]'
+              }`}
+            >
+              {isCardRevealed ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
+              {isCardRevealed ? '重新遮盖本卡' : '揭晓本卡全部'}
+            </button>
+          </div>
+        ) : (
+          <div className="mt-2.5 flex flex-wrap gap-1.5">
+            {note.keywords.map((kw) => (
+              <span
+                key={kw}
+                className="rounded-md border border-[#F5C2C2] bg-[#FEF2F2] px-2 py-0.5 text-xs font-bold leading-relaxed text-[#991B1B]"
+              >
+                {kw}
+              </span>
+            ))}
+          </div>
+        )}
 
         {/* 老师原声提醒 / 易错坑 */}
         <div className="mt-2.5 flex items-start gap-2 rounded-xl border border-amber-200/80 bg-amber-50/70 px-3 py-2 text-xs leading-relaxed text-amber-950">
@@ -417,7 +449,7 @@ export const TeacherFocus: React.FC<TeacherFocusProps> = ({
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="搜页码或关键词（如：P18、P53、P86、三湾、遵义、唯一宗旨、四个现代化、五四宪法…）"
+                placeholder="搜页码或关键词（如 P18、三湾、唯一宗旨…）"
                 className="w-full rounded-xl border border-[#E5DDD2] bg-[#FAF8F5] py-2 pl-10 pr-4 text-sm text-[#1F2329] outline-none transition focus:border-[#B91C1C] focus:bg-white"
               />
             </div>
@@ -500,7 +532,50 @@ export const TeacherFocus: React.FC<TeacherFocusProps> = ({
                 代码 2.1 ~ 13.4
               </span>
             </div>
-            <div className="overflow-x-auto">
+            {/* 手机端专属竖向背诵卡片流（避免多列表格被压成窄长条） */}
+            <div className="divide-y divide-[#F2ECE3] md:hidden">
+              {[...AUDIO_SPRINT_DATA.meetings, ...AUDIO_SPRINT_DATA.extraMeetings].map((m) => {
+                const key = `m-${m.code}`;
+                const masked = maskSprint && !revealedSprint[key];
+                return (
+                  <div
+                    key={m.code}
+                    onClick={() => toggleSprintKey(key)}
+                    className={`space-y-2 p-4 ${maskSprint ? 'cursor-pointer active:bg-[#FAF8F5]' : ''}`}
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <span className="rounded-md bg-[#B91C1C] px-2 py-0.5 font-mono text-xs font-bold text-white">
+                          {m.code}
+                        </span>
+                        <span className="text-sm font-extrabold text-[#1E3A5F]">{m.name}</span>
+                      </div>
+                      <span className="text-[11px] font-medium text-[#78716C]">
+                        {m.year} {m.textbookPage ? `· ${m.textbookPage}` : ''}
+                      </span>
+                    </div>
+                    <div className="rounded-xl bg-[#FAF8F5] p-3 text-sm leading-relaxed text-[#292524]">
+                      {masked ? (
+                        <span className="inline-flex items-center gap-1.5 rounded-lg border border-dashed border-[#B91C1C]/40 bg-[#EFE5D8] px-3 py-1.5 text-xs font-semibold text-[#7F1D1D] select-none">
+                          <Eye className="h-3.5 w-3.5" />
+                          点击卡片揭晓核心决策与避坑
+                        </span>
+                      ) : (
+                        <HighlightClozeText text={m.coreDecision} keywords={m.keywords} />
+                      )}
+                    </div>
+                    {!masked && (
+                      <div className="rounded-lg bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-950">
+                        ⚠️ <HighlightTipText text={m.trap} />
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* 桌面端清爽 4 列表格 */}
+            <div className="hidden overflow-x-auto md:block">
               <table className="w-full text-left text-xs sm:text-sm">
                 <thead>
                   <tr className="border-b border-[#EFEAE2] bg-[#FFFDFB] text-xs text-[#78716C]">
@@ -663,7 +738,38 @@ export const TeacherFocus: React.FC<TeacherFocusProps> = ({
               </span>
             )}
           </div>
-          <div className="overflow-x-auto">
+          {/* 手机端上下分层速杀卡片流 */}
+          <div className="divide-y divide-[#F2ECE3] md:hidden">
+            {audioTrapTable.rows.map((row, idx) => {
+              const key = `trap-${idx}`;
+              const masked = maskTraps && !revealedTraps[key];
+              return (
+                <div
+                  key={key}
+                  onClick={() =>
+                    maskTraps && setRevealedTraps((p) => ({ ...p, [key]: !p[key] }))
+                  }
+                  className={`space-y-1.5 p-4 ${maskTraps ? 'cursor-pointer active:bg-[#FAF8F5]' : ''}`}
+                >
+                  <div className="text-xs font-semibold text-[#57534E]">{row.cue}</div>
+                  <div className="text-sm leading-relaxed">
+                    {masked ? (
+                      <span className="inline-flex items-center gap-1 rounded-lg border border-dashed border-[#B91C1C]/40 bg-[#EFE5D8] px-3 py-1 text-xs font-semibold text-[#7F1D1D] select-none">
+                        <Eye className="h-3.5 w-3.5" /> 点击揭晓精准结论
+                      </span>
+                    ) : (
+                      <span className="font-bold text-[#991B1B]">
+                        <HighlightTipText text={row.answer} />
+                      </span>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* 桌面端 2 列表格 */}
+          <div className="hidden overflow-x-auto md:block">
             <table className="w-full text-left text-sm">
               <thead>
                 <tr className="border-b border-[#EFEAE2] bg-[#FFFDFB] text-xs text-[#78716C]">
@@ -702,6 +808,21 @@ export const TeacherFocus: React.FC<TeacherFocusProps> = ({
             </table>
           </div>
         </section>
+      )}
+
+      {/* 手机端逐页背诵右下角悬浮快捷切换按钮（随时开关挖空无需滚回顶部） */}
+      {subTab === 'pages' && (
+        <button
+          onClick={() => setClozeMode((v) => !v)}
+          className={`fixed bottom-20 right-3.5 z-30 inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-bold shadow-lg transition md:hidden ${
+            clozeMode
+              ? 'bg-[#1F2329] text-white'
+              : 'bg-[#B91C1C] text-white'
+          }`}
+        >
+          {clozeMode ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5" />}
+          {clozeMode ? '切回标红' : '挖空背诵'}
+        </button>
       )}
     </div>
   );

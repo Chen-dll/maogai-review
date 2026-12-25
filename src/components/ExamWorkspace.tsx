@@ -501,8 +501,8 @@ export const ExamWorkspace: React.FC<ExamWorkspaceProps> = ({
               </div>
             )}
 
-            {/* 上一题 / 下一题 */}
-            <div className="mt-7 flex items-center justify-between border-t border-[#F2ECE3] pt-4">
+            {/* 桌面端卡片内切题栏（手机端已升级为固定吸底操控条） */}
+            <div className="mt-7 hidden items-center justify-between border-t border-[#F2ECE3] pt-4 lg:flex">
               <button
                 onClick={() => setCurrentIdx((i) => Math.max(0, i - 1))}
                 disabled={currentIdx === 0}
@@ -536,6 +536,49 @@ export const ExamWorkspace: React.FC<ExamWorkspaceProps> = ({
             {AnswerSheet}
           </div>
         </aside>
+      </div>
+
+      {/* 手机/平板固定吸底切题操控条（展开长解析后单手依然原地秒切下一题） */}
+      <div className="pb-safe fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-2 border-t border-[#E7DFD3] bg-[#FFFDF9]/95 px-3.5 pt-2.5 shadow-[0_-4px_16px_rgba(0,0,0,0.06)] backdrop-blur-md lg:hidden">
+        <button
+          onClick={() => {
+            setCurrentIdx((i) => Math.max(0, i - 1));
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+          disabled={currentIdx === 0}
+          className="inline-flex cursor-pointer items-center gap-1 rounded-xl border border-[#D6CCC2] bg-white px-3.5 py-2.5 text-xs font-semibold text-[#44403C] transition active:bg-[#FAF8F5] disabled:cursor-not-allowed disabled:opacity-40"
+        >
+          <ChevronLeft className="h-4 w-4" /> 上一题
+        </button>
+
+        <button
+          onClick={() => setShowMobileSheet(true)}
+          className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#F5F0E8] px-3.5 py-2.5 font-mono text-xs font-bold text-[#1E3A5F]"
+        >
+          <LayoutGrid className="h-3.5 w-3.5" />
+          {currentIdx + 1} / {paper.questions.length}
+        </button>
+
+        {mode === 'practice' && currentQ.type === 'multi' && !showSolution ? (
+          <button
+            onClick={() => handleConfirmPracticeMulti(currentQ)}
+            disabled={userAns.length === 0}
+            className="inline-flex cursor-pointer items-center gap-1 rounded-xl bg-[#B91C1C] px-4 py-2.5 text-xs font-semibold text-white transition disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            确认多选
+          </button>
+        ) : (
+          <button
+            onClick={() => {
+              setCurrentIdx((i) => Math.min(paper.questions.length - 1, i + 1));
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            disabled={currentIdx === paper.questions.length - 1}
+            className="inline-flex cursor-pointer items-center gap-1 rounded-xl bg-[#1E3A5F] px-4 py-2.5 text-xs font-semibold text-white transition active:bg-[#152B47] disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            下一题 <ChevronRight className="h-4 w-4" />
+          </button>
+        )}
       </div>
 
       {/* 移动端折叠答题卡抽屉 */}

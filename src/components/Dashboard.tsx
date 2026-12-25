@@ -49,9 +49,11 @@ export const Dashboard: React.FC<DashboardProps> = ({
       <section className="relative overflow-hidden rounded-2xl border border-[#E7DFD3] bg-gradient-to-br from-[#FFFDF9] via-[#FDF7F2] to-[#F8EFE6] p-6 shadow-xs sm:p-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="max-w-2xl space-y-3">
-            <div className="inline-flex flex-wrap items-center gap-2 rounded-full bg-[#B91C1C]/10 px-3 py-1 text-xs font-semibold text-[#991B1B]">
-              <Sparkles className="h-3.5 w-3.5" />
-              已设独立「老师重点」一栏（P1–P261/264 逐页勾画 + 三大押题）· {ALL_PAPERS.length} 套卷 {ALL_QUESTIONS.length} 题
+            <div className="inline-flex items-center gap-1.5 rounded-2xl bg-[#B91C1C]/10 px-3 py-1.5 text-xs font-semibold leading-snug text-[#991B1B] sm:rounded-full">
+              <Sparkles className="h-3.5 w-3.5 shrink-0" />
+              <span>
+                独立「老师重点」一栏（P1–P261/264 + 三大押题）· {ALL_PAPERS.length} 套卷 {ALL_QUESTIONS.length} 题
+              </span>
             </div>
             <h1 className="text-2xl font-bold tracking-tight text-[#1F2329] sm:text-3xl">
               《毛概》期末全真模拟与原声押题工作台
@@ -94,9 +96,11 @@ export const Dashboard: React.FC<DashboardProps> = ({
 
           {/* 真实考卷结构 + 机读卡填涂铁律卡片 */}
           <div className="w-full shrink-0 rounded-xl border border-[#E5DDD2] bg-white/95 p-4 shadow-xs lg:w-80">
-            <div className="mb-2.5 flex items-center justify-between text-xs font-semibold text-[#78716C]">
-              <span>真实考试结构（期末 40% + 平时 60%）</span>
-              <span className="rounded bg-[#B91C1C]/10 px-2 py-0.5 font-bold text-[#991B1B]">毛思想 90%+</span>
+            <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-[#78716C]">
+              <span className="whitespace-nowrap">真实考试结构（期末 40% + 平时 60%）</span>
+              <span className="whitespace-nowrap rounded bg-[#B91C1C]/10 px-2 py-0.5 font-bold text-[#991B1B]">
+                毛思想 90%+
+              </span>
             </div>
             <div className="space-y-1.5 text-xs sm:text-sm">
               <div className="flex items-center justify-between">

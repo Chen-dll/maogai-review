@@ -46,6 +46,7 @@ export const KnowledgeHub: React.FC<KnowledgeHubProps> = ({
   const [onlyAudio, setOnlyAudio] = useState(false);
   const [query, setQuery] = useState('');
   const [clozeMode, setClozeMode] = useState(false);
+  const [revealedKpIds, setRevealedKpIds] = useState<Record<number, boolean>>({});
   const [maskAnswers, setMaskAnswers] = useState(false);
   const [revealedRows, setRevealedRows] = useState<Record<string, boolean>>({});
   const [expandedQuestionsKp, setExpandedQuestionsKp] = useState<number | null>(null);
@@ -53,6 +54,10 @@ export const KnowledgeHub: React.FC<KnowledgeHubProps> = ({
   useEffect(() => {
     setTab(initialTab);
   }, [initialTab]);
+
+  useEffect(() => {
+    setRevealedKpIds({});
+  }, [clozeMode]);
 
   useEffect(() => {
     if (focusKnowledgeId) {
@@ -154,21 +159,47 @@ export const KnowledgeHub: React.FC<KnowledgeHubProps> = ({
         </div>
 
         {/* 核心原文（默认红笔荧光标重点，支持一键挖空模式） */}
-        <div className="mt-3 rounded-xl bg-[#FAF8F5] p-4 text-sm leading-7 text-[#292524]">
-          <HighlightClozeText text={kp.coreText} keywords={kp.keywords} clozeMode={clozeMode} />
+        <div className="mt-3 rounded-xl bg-[#FAF8F5] p-3.5 text-[15px] leading-7 text-[#292524] sm:p-4 sm:text-sm">
+          <HighlightClozeText
+            text={kp.coreText}
+            keywords={kp.keywords}
+            clozeMode={clozeMode}
+            forceReveal={Boolean(revealedKpIds[kp.id])}
+          />
         </div>
 
-        {/* 关键词标签 */}
-        <div className="mt-3 flex flex-wrap gap-1.5">
-          {kp.keywords.map((kw) => (
-            <span
-              key={kw}
-              className="rounded-md border border-[#F5C2C2] bg-[#FEF2F2] px-2 py-0.5 text-xs font-bold text-[#991B1B]"
-            >
-              {clozeMode ? '•••' : kw}
+        {/* 关键词标签（挖空模式下转为单卡一键揭晓条） */}
+        {clozeMode ? (
+          <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-dashed border-[#DFB4AD] bg-[#FFF8F6] px-3 py-2 text-xs">
+            <span className="text-[#7F1D1D]">
+              轻点上方虚线遮罩逐词揭晓（共 {kp.keywords.length} 处重点）
             </span>
-          ))}
-        </div>
+            <button
+              onClick={() =>
+                setRevealedKpIds((prev) => ({ ...prev, [kp.id]: !prev[kp.id] }))
+              }
+              className={`inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-lg px-2.5 py-1 font-semibold transition ${
+                revealedKpIds[kp.id]
+                  ? 'bg-[#1F2329] text-white'
+                  : 'bg-[#B91C1C] text-white hover:bg-[#991B1B]'
+              }`}
+            >
+              {revealedKpIds[kp.id] ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
+              {revealedKpIds[kp.id] ? '重新遮盖本卡' : '揭晓本卡全部'}
+            </button>
+          </div>
+        ) : (
+          <div className="mt-3 flex flex-wrap gap-1.5">
+            {kp.keywords.map((kw) => (
+              <span
+                key={kw}
+                className="rounded-md border border-[#F5C2C2] bg-[#FEF2F2] px-2 py-0.5 text-xs font-bold leading-relaxed text-[#991B1B]"
+              >
+                {kw}
+              </span>
+            ))}
+          </div>
+        )}
 
         {/* 易错陷阱 */}
         {kp.pitfalls.length > 0 && (
@@ -445,7 +476,37 @@ export const KnowledgeHub: React.FC<KnowledgeHubProps> = ({
                   </span>
                 )}
               </div>
-              <div className="overflow-x-auto">
+              {/* 手机端竖向卡片速记 */}
+              <div className="divide-y divide-[#F2ECE3] md:hidden">
+                {tbl.rows.map((row, idx) => {
+                  const rowKey = `${tbl.id}-${idx}`;
+                  const isMasked = maskAnswers && !revealedRows[rowKey];
+                  return (
+                    <div
+                      key={rowKey}
+                      onClick={() =>
+                        maskAnswers &&
+                        setRevealedRows((p) => ({ ...p, [rowKey]: !p[rowKey] }))
+                      }
+                      className={`space-y-1.5 p-4 ${maskAnswers ? 'cursor-pointer active:bg-[#FAF8F5]' : ''}`}
+                    >
+                      <div className="text-xs font-semibold text-[#57534E]">{row.cue}</div>
+                      <div className="text-sm leading-relaxed">
+                        {isMasked ? (
+                          <span className="inline-flex items-center gap-1 rounded-lg border border-dashed border-[#B91C1C]/40 bg-[#EFE5D8] px-3 py-1 text-xs font-semibold text-[#7F1D1D] select-none">
+                            <Eye className="h-3.5 w-3.5" /> 点击揭晓答案
+                          </span>
+                        ) : (
+                          <span className="font-bold text-[#991B1B]">{row.answer}</span>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* 桌面端 2 列表格 */}
+              <div className="hidden overflow-x-auto md:block">
                 <table className="w-full text-left text-sm">
                   <thead>
                     <tr className="border-b border-[#EFEAE2] bg-[#FFFDFB] text-xs text-[#78716C]">
@@ -499,7 +560,30 @@ export const KnowledgeHub: React.FC<KnowledgeHubProps> = ({
                 <h3 className="text-base font-bold text-[#1F2329]">{m.title}</h3>
                 <p className="mt-0.5 text-xs text-[#78716C]">{m.subtitle}</p>
               </div>
-              <div className="overflow-x-auto">
+              {/* 手机端竖向卡片对比（彻底告别 4 列窄表挤压） */}
+              <div className="divide-y divide-[#F2ECE3] md:hidden">
+                {m.rows.map((row, idx) => (
+                  <div key={idx} className="space-y-2 p-4">
+                    <div className="text-sm font-extrabold text-[#1E3A5F]">{row[0]}</div>
+                    <div className="space-y-1.5">
+                      {row.slice(1).map((cell, cIdx) => (
+                        <div
+                          key={cIdx}
+                          className="rounded-lg bg-[#FAF8F5] px-3 py-2 text-xs leading-relaxed text-[#292524]"
+                        >
+                          <span className="mr-1.5 font-bold text-[#78716C]">
+                            {m.headers[cIdx + 1]}：
+                          </span>
+                          <span>{cell}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* 桌面端对比表格 */}
+              <div className="hidden overflow-x-auto md:block">
                 <table className="w-full text-left text-sm">
                   <thead>
                     <tr className="border-b border-[#EFEAE2] bg-[#FFFDFB] text-xs text-[#78716C]">

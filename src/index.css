@@ -1,11 +1,22 @@
 @import "tailwindcss";
 
 @layer base {
+  html,
+  body {
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+
   body {
     font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
     background-color: #FAF8F5;
     color: #1F2329;
   }
+}
+
+/* 全面屏底部安全区留白 */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
 }
 
 /* 自定义滚动条，保持清爽学术感 */
@@ -24,29 +35,37 @@
   background: #B5ADA0;
 }
 
-/* 挖空背诵遮罩样式 */
+/* 挖空背诵遮罩样式（支持多行自然折行不断裂） */
 .cloze-hidden {
-  background-color: #E7E0D5;
+  background-color: #EFE5D8;
   color: transparent;
-  border-bottom: 2px dashed #991B1B;
+  border: 1px dashed rgba(153, 27, 27, 0.5);
+  border-bottom: 2px dashed #B91C1C;
   border-radius: 4px;
-  padding: 0 4px;
+  padding: 1px 5px;
+  margin: 0 1px;
   cursor: pointer;
   user-select: none;
-  transition: all 0.18s ease;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: background-color 0.18s ease, color 0.18s ease;
 }
-.cloze-hidden:hover {
-  background-color: #DCD3C4;
+.cloze-hidden:hover,
+.cloze-hidden:active {
+  background-color: #E5D6C3;
 }
 .cloze-revealed {
   background-color: #FEF2F2;
   color: #991B1B;
   border-bottom: 2px solid #DC2626;
   border-radius: 4px;
-  padding: 0 4px;
-  font-weight: 600;
+  padding: 1px 5px;
+  margin: 0 1px;
+  font-weight: 700;
   cursor: pointer;
-  transition: all 0.18s ease;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: background-color 0.18s ease, color 0.18s ease;
 }
 
 /* 默认阅读模式：核心考点关键词醒目红笔荧光高亮 */

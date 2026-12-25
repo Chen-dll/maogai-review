@@ -3,18 +3,20 @@ import React, { useEffect, useState } from 'react';
 /**
  * 统一的正文关键词重点标红 + 一键挖空背诵组件：
  * - 默认阅读模式（clozeMode=false）：将核心关键词自动用醒目荧光红底粗体高亮；
- * - 挖空背诵模式（clozeMode=true）：将核心关键词遮盖为可点击显隐的填空块。
+ * - 挖空背诵模式（clozeMode=true）：将核心关键词遮盖为可点击显隐的填空块，
+ *   并支持通过 forceReveal 一键切换本张卡片的全部填空显隐。
  */
 export const HighlightClozeText: React.FC<{
   text: string;
   keywords: string[];
   clozeMode?: boolean;
-}> = ({ text, keywords, clozeMode = false }) => {
+  forceReveal?: boolean;
+}> = ({ text, keywords, clozeMode = false, forceReveal = false }) => {
   const [revealed, setRevealed] = useState<Record<number, boolean>>({});
 
   useEffect(() => {
     setRevealed({});
-  }, [clozeMode, text]);
+  }, [clozeMode, text, forceReveal]);
 
   const cleanKeywords = Array.from(new Set(keywords.map((k) => k.trim()).filter(Boolean)));
   if (cleanKeywords.length === 0) {
@@ -41,11 +43,19 @@ export const HighlightClozeText: React.FC<{
           );
         }
 
-        const isShown = Boolean(revealed[idx]);
+        const isShown = revealed[idx] !== undefined ? revealed[idx] : forceReveal;
         return (
           <span
             key={idx}
-            onClick={() => setRevealed((p) => ({ ...p, [idx]: !p[idx] }))}
+            role="button"
+            tabIndex={0}
+            onClick={() => setRevealed((p) => ({ ...p, [idx]: !isShown }))}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                setRevealed((p) => ({ ...p, [idx]: !isShown }));
+              }
+            }}
             title={isShown ? '点击重新遮盖' : '点击揭示关键词'}
             className={isShown ? 'cloze-revealed' : 'cloze-hidden'}
           >
