@@ -48,3 +48,27 @@
   cursor: pointer;
   transition: all 0.18s ease;
 }
+
+/* 默认阅读模式：核心考点关键词醒目红笔荧光高亮 */
+.kw-highlight {
+  background: linear-gradient(180deg, rgba(254, 226, 226, 0.35) 0%, rgba(254, 202, 202, 0.78) 100%);
+  color: #991B1B;
+  font-weight: 700;
+  padding: 0.5px 4px;
+  margin: 0 1px;
+  border-radius: 4px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  border-bottom: 1.5px solid rgba(220, 38, 38, 0.48);
+}
+
+/* 老师提醒 / 易错陷阱：引号词与关键警示词暖金荧光高亮 */
+.kw-tip {
+  background-color: #FEF08A;
+  color: #9A3412;
+  font-weight: 700;
+  padding: 0 3px;
+  border-radius: 3px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}

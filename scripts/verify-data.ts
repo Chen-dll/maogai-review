@@ -31,6 +31,10 @@ TEACHER_PAGE_NOTES.forEach((n, idx) => {
   noteIdSeen.add(n.id);
   assert.equal(n.order, idx + 1, `老师逐页重点序号不连续: ${n.id}`);
   assert.ok(n.keywords.length > 0, `老师逐页重点缺少挖空词: ${n.id}`);
+  assert.ok(
+    n.keywords.every((kw) => n.content.includes(kw)),
+    `老师逐页重点存在未命中正文的关键词: ${n.id} -> ${n.keywords.filter((kw) => !n.content.includes(kw)).join(', ')}`
+  );
   if (n.relatedKpId !== undefined) {
     assert.ok(validKpIds.has(n.relatedKpId), `老师逐页重点关联考点无效: ${n.id} -> ${n.relatedKpId}`);
   }

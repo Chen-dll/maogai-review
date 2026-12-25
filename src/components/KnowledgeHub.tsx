@@ -21,6 +21,7 @@ import {
   QUALIFIER_TABLES,
 } from '../data/knowledgeBase';
 import { KnowledgePoint } from '../types/exam';
+import { HighlightClozeText, HighlightTipText } from './HighlightText';
 import { TeacherSubTab } from './TeacherFocus';
 
 export type KnowledgeTab = 'chapters' | 'qualifiers' | 'compare';
@@ -32,50 +33,6 @@ interface KnowledgeHubProps {
   onToggleMastered: (kpId: number) => void;
   onGoTeacher: (subTab?: TeacherSubTab) => void;
 }
-
-/**
- * 将正文中的核心关键词自动替换为可点击显隐的挖空块
- */
-const ClozeText: React.FC<{
-  text: string;
-  keywords: string[];
-  clozeMode: boolean;
-}> = ({ text, keywords, clozeMode }) => {
-  const [revealed, setRevealed] = useState<Record<number, boolean>>({});
-
-  useEffect(() => {
-    setRevealed({});
-  }, [clozeMode, text]);
-
-  if (!clozeMode || keywords.length === 0) {
-    return <span>{text}</span>;
-  }
-
-  const sorted = [...keywords].sort((a, b) => b.length - a.length);
-  const escaped = sorted.map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
-  const regex = new RegExp(`(${escaped.join('|')})`, 'g');
-  const parts = text.split(regex);
-  const kwSet = new Set(keywords);
-
-  return (
-    <>
-      {parts.map((part, idx) => {
-        if (!kwSet.has(part)) return <React.Fragment key={idx}>{part}</React.Fragment>;
-        const isShown = Boolean(revealed[idx]);
-        return (
-          <span
-            key={idx}
-            onClick={() => setRevealed((p) => ({ ...p, [idx]: !p[idx] }))}
-            title={isShown ? '点击重新遮盖' : '点击揭示关键词'}
-            className={isShown ? 'cloze-revealed' : 'cloze-hidden'}
-          >
-            {part}
-          </span>
-        );
-      })}
-    </>
-  );
-};
 
 export const KnowledgeHub: React.FC<KnowledgeHubProps> = ({
   initialTab = 'chapters',
@@ -196,9 +153,9 @@ export const KnowledgeHub: React.FC<KnowledgeHubProps> = ({
           </button>
         </div>
 
-        {/* 核心原文（支持挖空模式） */}
+        {/* 核心原文（默认红笔荧光标重点，支持一键挖空模式） */}
         <div className="mt-3 rounded-xl bg-[#FAF8F5] p-4 text-sm leading-7 text-[#292524]">
-          <ClozeText text={kp.coreText} keywords={kp.keywords} clozeMode={clozeMode} />
+          <HighlightClozeText text={kp.coreText} keywords={kp.keywords} clozeMode={clozeMode} />
         </div>
 
         {/* 关键词标签 */}
@@ -206,7 +163,7 @@ export const KnowledgeHub: React.FC<KnowledgeHubProps> = ({
           {kp.keywords.map((kw) => (
             <span
               key={kw}
-              className="rounded-md bg-[#B91C1C]/8 px-2 py-0.5 text-xs font-medium text-[#991B1B]"
+              className="rounded-md border border-[#F5C2C2] bg-[#FEF2F2] px-2 py-0.5 text-xs font-bold text-[#991B1B]"
             >
               {clozeMode ? '•••' : kw}
             </span>
@@ -222,7 +179,9 @@ export const KnowledgeHub: React.FC<KnowledgeHubProps> = ({
             </div>
             <ul className="list-disc space-y-1 pl-4">
               {kp.pitfalls.map((p, idx) => (
-                <li key={idx}>{p}</li>
+                <li key={idx}>
+                  <HighlightTipText text={p} />
+                </li>
               ))}
             </ul>
           </div>

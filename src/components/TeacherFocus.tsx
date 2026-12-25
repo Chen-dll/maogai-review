@@ -18,6 +18,7 @@ import { ALL_PAPERS, ALL_QUESTIONS } from '../data';
 import { AUDIO_SPRINT_DATA, QUALIFIER_TABLES } from '../data/knowledgeBase';
 import { TEACHER_PAGE_NOTES } from '../data/teacherNotes';
 import { ExamPaper, TeacherPageNote } from '../types/exam';
+import { HighlightClozeText, HighlightTipText } from './HighlightText';
 
 export type TeacherSubTab = 'pages' | 'sprint' | 'traps';
 
@@ -27,50 +28,6 @@ interface TeacherFocusProps {
   onToggleNoteChecked: (noteId: string) => void;
   onStartPaper: (paper: ExamPaper, mode: 'exam' | 'practice') => void;
 }
-
-/**
- * 挖空关键词渲染组件（点击单个关键词即可显隐）
- */
-const ClozeSpan: React.FC<{
-  text: string;
-  keywords: string[];
-  clozeMode: boolean;
-}> = ({ text, keywords, clozeMode }) => {
-  const [revealed, setRevealed] = useState<Record<number, boolean>>({});
-
-  useEffect(() => {
-    setRevealed({});
-  }, [clozeMode, text]);
-
-  if (!clozeMode || keywords.length === 0) {
-    return <span>{text}</span>;
-  }
-
-  const sorted = [...keywords].sort((a, b) => b.length - a.length);
-  const escaped = sorted.map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
-  const regex = new RegExp(`(${escaped.join('|')})`, 'g');
-  const parts = text.split(regex);
-  const kwSet = new Set(keywords);
-
-  return (
-    <>
-      {parts.map((part, idx) => {
-        if (!kwSet.has(part)) return <React.Fragment key={idx}>{part}</React.Fragment>;
-        const isShown = Boolean(revealed[idx]);
-        return (
-          <span
-            key={idx}
-            onClick={() => setRevealed((p) => ({ ...p, [idx]: !p[idx] }))}
-            title={isShown ? '点击重新遮盖' : '点击揭示关键词'}
-            className={isShown ? 'cloze-revealed' : 'cloze-hidden'}
-          >
-            {part}
-          </span>
-        );
-      })}
-    </>
-  );
-};
 
 export const TeacherFocus: React.FC<TeacherFocusProps> = ({
   initialSubTab = 'pages',
@@ -203,9 +160,21 @@ export const TeacherFocus: React.FC<TeacherFocusProps> = ({
           </button>
         </div>
 
-        {/* 老师勾画教材原句（支持挖空） */}
+        {/* 老师勾画教材原句（默认红笔荧光标重点，支持一键挖空） */}
         <div className="mt-3 rounded-xl bg-[#FAF8F5] p-3.5 text-sm leading-7 text-[#292524]">
-          <ClozeSpan text={note.content} keywords={note.keywords} clozeMode={clozeMode} />
+          <HighlightClozeText text={note.content} keywords={note.keywords} clozeMode={clozeMode} />
+        </div>
+
+        {/* 核心考点关键词胶囊 */}
+        <div className="mt-2.5 flex flex-wrap gap-1.5">
+          {note.keywords.map((kw) => (
+            <span
+              key={kw}
+              className="rounded-md border border-[#F5C2C2] bg-[#FEF2F2] px-2 py-0.5 text-xs font-bold text-[#991B1B]"
+            >
+              {clozeMode ? '•••' : kw}
+            </span>
+          ))}
         </div>
 
         {/* 老师原声提醒 / 易错坑 */}
@@ -213,7 +182,7 @@ export const TeacherFocus: React.FC<TeacherFocusProps> = ({
           <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-600" />
           <span>
             <strong className="text-amber-900">老师提醒：</strong>
-            {note.examTip}
+            <HighlightTipText text={note.examTip} />
           </span>
         </div>
 
@@ -561,11 +530,11 @@ export const TeacherFocus: React.FC<TeacherFocusProps> = ({
                               点击揭晓该会议核心决议
                             </span>
                           ) : (
-                            m.coreDecision
+                            <HighlightClozeText text={m.coreDecision} keywords={m.keywords} />
                           )}
                         </td>
                         <td className="px-4 py-3 text-xs leading-relaxed text-amber-900">
-                          {masked ? '•••' : m.trap}
+                          {masked ? '•••' : <HighlightTipText text={m.trap} />}
                         </td>
                       </tr>
                     );
@@ -608,9 +577,11 @@ export const TeacherFocus: React.FC<TeacherFocusProps> = ({
                         </span>
                       ) : (
                         <>
-                          <p className="font-medium text-[#1F2329]">{w.corePoint}</p>
+                          <p className="font-medium leading-6 text-[#1F2329]">
+                            <HighlightClozeText text={w.corePoint} keywords={w.keywords} />
+                          </p>
                           <p className="mt-2 rounded-lg bg-amber-50 px-2.5 py-1.5 text-amber-900">
-                            ⚠️ {w.trap}
+                            ⚠️ <HighlightTipText text={w.trap} />
                           </p>
                         </>
                       )}
@@ -647,16 +618,22 @@ export const TeacherFocus: React.FC<TeacherFocusProps> = ({
                       </span>
                       <h4 className="text-sm font-extrabold text-[#1F2329]">{p.topic}</h4>
                     </div>
-                    <p className="mt-2.5 text-xs leading-relaxed text-[#292524]">{p.coreRule}</p>
+                    <p className="mt-2.5 text-xs leading-6 text-[#292524]">
+                      <HighlightClozeText text={p.coreRule} keywords={p.keywords} />
+                    </p>
                     <div className="mt-3 rounded-xl border border-[#E6C7C2] bg-[#FFF8F6] p-3 text-xs">
-                      <div className="font-semibold text-[#991B1B]">{p.classicQuestion}</div>
+                      <div className="font-semibold text-[#991B1B]">
+                        <HighlightTipText text={p.classicQuestion} />
+                      </div>
                       <div className="mt-1.5 font-bold text-emerald-800">
                         {masked ? (
                           <span className="inline-block rounded bg-[#E7E0D5] px-2.5 py-0.5 text-[#78716C] select-none">
                             点击揭晓秒杀答案
                           </span>
                         ) : (
-                          `✅ 秒杀答案：${p.answerKey}`
+                          <>
+                            ✅ 秒杀答案：<HighlightTipText text={p.answerKey} />
+                          </>
                         )}
                       </div>
                     </div>
@@ -710,7 +687,9 @@ export const TeacherFocus: React.FC<TeacherFocusProps> = ({
                             点击揭晓精准结论
                           </span>
                         ) : (
-                          <span className="font-semibold text-[#991B1B]">{row.answer}</span>
+                          <span className="font-semibold text-[#991B1B]">
+                            <HighlightTipText text={row.answer} />
+                          </span>
                         )}
                       </td>
                     </tr>

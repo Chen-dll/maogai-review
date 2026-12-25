@@ -42,6 +42,7 @@ export interface AudioMeetingItem {
   name: string;
   year: string;
   coreDecision: string;
+  keywords: string[];
   trap: string;
   textbookPage?: string;
 }
@@ -51,6 +52,7 @@ export interface AudioWorkItem {
   year: string;
   period: string;
   corePoint: string;
+  keywords: string[];
   trap: string;
 }
 
@@ -58,6 +60,7 @@ export interface AudioPhilosophyItem {
   work: '《实践论》' | '《矛盾论》';
   topic: string;
   coreRule: string;
+  keywords: string[];
   classicQuestion: string;
   answerKey: string;
 }
