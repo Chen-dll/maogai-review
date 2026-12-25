@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    background-color: #FAF8F5;
+    color: #1F2329;
+  }
+}
+
+/* 自定义滚动条，保持清爽学术感 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #D6D0C4;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B5ADA0;
+}
+
+/* 挖空背诵遮罩样式 */
+.cloze-hidden {
+  background-color: #E7E0D5;
+  color: transparent;
+  border-bottom: 2px dashed #991B1B;
+  border-radius: 4px;
+  padding: 0 4px;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.18s ease;
+}
+.cloze-hidden:hover {
+  background-color: #DCD3C4;
+}
+.cloze-revealed {
+  background-color: #FEF2F2;
+  color: #991B1B;
+  border-bottom: 2px solid #DC2626;
+  border-radius: 4px;
+  padding: 0 4px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}

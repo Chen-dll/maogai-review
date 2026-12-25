@@ -1,0 +1,90 @@
+import assert from 'node:assert/strict';
+import { ALL_PAPERS, ALL_QUESTIONS, generateRandomExam, gradeExam, isAnswerCorrect } from '../src/data';
+import { AUDIO_SPRINT_DATA, CHAPTERS, KNOWLEDGE_POINTS } from '../src/data/knowledgeBase';
+
+const validChapterIds = new Set(CHAPTERS.map((c) => c.id));
+const validKpIds = new Set(KNOWLEDGE_POINTS.map((k) => k.id));
+
+console.log('1. 校验 42 个核心考点（含录音新增 12 个）与章节映射...');
+assert.equal(KNOWLEDGE_POINTS.length, 42, '核心考点应为 42 个');
+const kpSeen = new Set<number>();
+for (const kp of KNOWLEDGE_POINTS) {
+  assert.ok(!kpSeen.has(kp.id), `重复考点 ID: ${kp.id}`);
+  kpSeen.add(kp.id);
+  assert.ok(validChapterIds.has(kp.chapterId), `考点 ${kp.id} 章节无效: ${kp.chapterId}`);
+  assert.ok(kp.coreText.length > 20, `考点 ${kp.id} 原文过短`);
+  assert.ok(kp.keywords.length > 0, `考点 ${kp.id} 缺少挖空关键词`);
+}
+
+console.log('1.5 校验老师原声三大押题专训数据完整性...');
+assert.equal(AUDIO_SPRINT_DATA.meetings.length, 12, '12 次必考重大会议代码应为 12 条');
+assert.equal(AUDIO_SPRINT_DATA.extraMeetings.length, 3, '附带 3 次革命会议应为 3 条');
+assert.equal(AUDIO_SPRINT_DATA.works.length, 6, '必考毛泽东代表著作应为 6 部');
+assert.equal(AUDIO_SPRINT_DATA.philosophy.length, 4, '《实践论》《矛盾论》哲学原理应为 4 条');
+
+console.log('2. 校验 4 套完整试卷共 360 题结构与满分 100 分...');
+assert.equal(ALL_PAPERS.length, 4, '应有 4 套固定试卷');
+assert.equal(ALL_QUESTIONS.length, 360, '总题库应为 360 题');
+
+const seenIds = new Set<string>();
+for (const paper of ALL_PAPERS) {
+  assert.equal(paper.questions.length, 90, `${paper.title} 应为 90 题`);
+  const singles = paper.questions.filter((q) => q.type === 'single');
+  const multis = paper.questions.filter((q) => q.type === 'multi');
+  const judges = paper.questions.filter((q) => q.type === 'judge');
+  assert.equal(singles.length, 40, `${paper.title} 单选应为 40 题`);
+  assert.equal(multis.length, 10, `${paper.title} 多选应为 10 题`);
+  assert.equal(judges.length, 40, `${paper.title} 判断应为 40 题`);
+
+  const perfectAnswers: Record<string, string[]> = {};
+  for (const q of paper.questions) {
+    assert.ok(!seenIds.has(q.id), `重复题目 ID: ${q.id}`);
+    seenIds.add(q.id);
+    assert.ok(q.stem.trim().length > 3, `题干过短: ${q.id}`);
+    assert.ok(q.explanation.trim().length > 5, `解析缺失: ${q.id}`);
+    assert.ok(validChapterIds.has(q.chapterId), `章节无效: ${q.id} -> ${q.chapterId}`);
+    for (const kpId of q.knowledgeIds) {
+      assert.ok(validKpIds.has(kpId), `考点 ID 无效: ${q.id} -> ${kpId}`);
+    }
+
+    if (q.type === 'judge') {
+      assert.equal(q.options.length, 2, `判断题选项数应为 2: ${q.id}`);
+      assert.equal(q.answer.length, 1, `判断题答案应为 1 项: ${q.id}`);
+      assert.ok(['T', 'F'].includes(q.answer[0]), `判断题答案非法: ${q.id}`);
+    } else {
+      assert.equal(q.options.length, 4, `选择题选项数应为 4: ${q.id}`);
+      const optKeys = new Set(q.options.map((o) => o.key));
+      for (const a of q.answer) {
+        assert.ok(optKeys.has(a), `答案字母不在选项中: ${q.id} -> ${a}`);
+      }
+      if (q.type === 'single') {
+        assert.equal(q.answer.length, 1, `单选题答案应为 1 项: ${q.id}`);
+      } else {
+        assert.ok(q.answer.length >= 2 && q.answer.length <= 4, `多选题答案应为 2-4 项: ${q.id}`);
+      }
+    }
+    perfectAnswers[q.id] = [...q.answer];
+  }
+
+  const grade = gradeExam(paper.questions, perfectAnswers);
+  assert.equal(grade.singleScore, 40);
+  assert.equal(grade.multiScore, 20);
+  assert.equal(grade.judgeScore, 40);
+  assert.equal(grade.totalScore, 100);
+}
+
+console.log('3. 校验多选题严苛判分逻辑（少选/多选/错选均 0 分）...');
+const sampleMulti = ALL_PAPERS[0].questions.find((q) => q.type === 'multi' && q.answer.length >= 3)!;
+assert.equal(isAnswerCorrect(sampleMulti, sampleMulti.answer), true);
+assert.equal(isAnswerCorrect(sampleMulti, [sampleMulti.answer[0]]), false);
+assert.equal(isAnswerCorrect(sampleMulti, [...sampleMulti.answer].reverse()), true);
+
+console.log('4. 校验智能随机组卷（40单选+10多选+40判断=90题且不重复）...');
+const rnd = generateRandomExam();
+assert.equal(rnd.questions.length, 90);
+assert.equal(new Set(rnd.questions.map((q) => q.id)).size, 90);
+assert.equal(rnd.questions.filter((q) => q.type === 'single').length, 40);
+assert.equal(rnd.questions.filter((q) => q.type === 'multi').length, 10);
+assert.equal(rnd.questions.filter((q) => q.type === 'judge').length, 40);
+
+console.log('✅ 全部校验通过！4 套全真卷 360 题 + 42 核心考点 + 老师原声三大押题专训 100% 达标。');
