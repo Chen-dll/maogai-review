@@ -8,6 +8,7 @@ const DEFAULT_STATE: StudyStoreState = {
   wrongBook: {},
   bookmarks: [],
   masteredKnowledgeIds: [],
+  checkedTeacherNoteIds: [],
 };
 
 function loadState(): StudyStoreState {
@@ -20,6 +21,7 @@ function loadState(): StudyStoreState {
       wrongBook: parsed.wrongBook && typeof parsed.wrongBook === 'object' ? parsed.wrongBook : {},
       bookmarks: Array.isArray(parsed.bookmarks) ? parsed.bookmarks : [],
       masteredKnowledgeIds: Array.isArray(parsed.masteredKnowledgeIds) ? parsed.masteredKnowledgeIds : [],
+      checkedTeacherNoteIds: Array.isArray(parsed.checkedTeacherNoteIds) ? parsed.checkedTeacherNoteIds : [],
     };
   } catch {
     return DEFAULT_STATE;
@@ -122,6 +124,18 @@ export function useStudyStore() {
     });
   }, []);
 
+  const toggleTeacherNoteChecked = useCallback((noteId: string) => {
+    setState((prev) => {
+      const exists = prev.checkedTeacherNoteIds.includes(noteId);
+      return {
+        ...prev,
+        checkedTeacherNoteIds: exists
+          ? prev.checkedTeacherNoteIds.filter((id) => id !== noteId)
+          : [...prev.checkedTeacherNoteIds, noteId],
+      };
+    });
+  }, []);
+
   const exportBackup = useCallback(() => {
     const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
@@ -139,6 +153,7 @@ export function useStudyStore() {
       wrongBook: parsed.wrongBook && typeof parsed.wrongBook === 'object' ? parsed.wrongBook : {},
       bookmarks: Array.isArray(parsed.bookmarks) ? parsed.bookmarks : [],
       masteredKnowledgeIds: Array.isArray(parsed.masteredKnowledgeIds) ? parsed.masteredKnowledgeIds : [],
+      checkedTeacherNoteIds: Array.isArray(parsed.checkedTeacherNoteIds) ? parsed.checkedTeacherNoteIds : [],
     });
   }, []);
 
@@ -150,6 +165,7 @@ export function useStudyStore() {
     removeWrong,
     toggleBookmark,
     toggleKnowledgeMastered,
+    toggleTeacherNoteChecked,
     exportBackup,
     importBackup,
   };

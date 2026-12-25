@@ -3,7 +3,6 @@ import {
   AlertTriangle,
   Award,
   BookOpen,
-  CheckCircle2,
   ClipboardList,
   Flame,
   Mic,
@@ -13,13 +12,16 @@ import {
 } from 'lucide-react';
 import { ALL_PAPERS, ALL_QUESTIONS } from '../data';
 import { KNOWLEDGE_POINTS } from '../data/knowledgeBase';
+import { TEACHER_PAGE_NOTES } from '../data/teacherNotes';
 import { ExamPaper, StudyStoreState } from '../types/exam';
 import { KnowledgeTab } from './KnowledgeHub';
+import { TeacherSubTab } from './TeacherFocus';
 
 interface DashboardProps {
   store: StudyStoreState;
   onStartPaper: (paper: ExamPaper, mode: 'exam' | 'practice') => void;
   onStartRandom: (mode: 'exam' | 'practice') => void;
+  onGoTeacher: (subTab?: TeacherSubTab) => void;
   onGoKnowledge: (tab?: KnowledgeTab) => void;
   onGoWrongBook: () => void;
 }
@@ -28,11 +30,13 @@ export const Dashboard: React.FC<DashboardProps> = ({
   store,
   onStartPaper,
   onStartRandom,
+  onGoTeacher,
   onGoKnowledge,
   onGoWrongBook,
 }) => {
   const activeWrongCount = Object.values(store.wrongBook).filter((w) => !w.mastered).length;
   const masteredKpCount = store.masteredKnowledgeIds.length;
+  const teacherCheckedCount = store.checkedTeacherNoteIds.length;
   const bestScore =
     store.attempts.length > 0 ? Math.max(...store.attempts.map((a) => a.totalScore)) : null;
 
@@ -47,29 +51,29 @@ export const Dashboard: React.FC<DashboardProps> = ({
           <div className="max-w-2xl space-y-3">
             <div className="inline-flex flex-wrap items-center gap-2 rounded-full bg-[#B91C1C]/10 px-3 py-1 text-xs font-semibold text-[#991B1B]">
               <Sparkles className="h-3.5 w-3.5" />
-              已融入 92 分钟老师划重点原声 + 2023 版官方教材 · {ALL_PAPERS.length} 套卷 {ALL_QUESTIONS.length} 题 + {KNOWLEDGE_POINTS.length} 考点
+              已设独立「老师重点」一栏（P1–P264 逐页勾画 + 三大押题）· {ALL_PAPERS.length} 套卷 {ALL_QUESTIONS.length} 题
             </div>
             <h1 className="text-2xl font-bold tracking-tight text-[#1F2329] sm:text-3xl">
               《毛概》期末全真模拟与原声押题工作台
             </h1>
             <p className="text-sm leading-relaxed text-[#57534E]">
               严格对照期末闭卷结构（单选 40×1 + 多选 10×2 + 判断 40×1 = 90 题 / 100 分）。
-              老师明确提示<strong>毛泽东思想部分占整卷 90%～95%</strong>，建议优先背透「老师原声三大押题专训」与「限定词速记表」，再刷满 4 套真题与押题卷。
+              老师明确提示<strong>毛泽东思想部分占整卷 90%～95%</strong>，建议先刷完顶部独立一栏<strong>「老师重点」</strong>的 53 条逐页勾画和三大押题清单，再刷满 4 套真题与押题卷。
             </p>
             <div className="flex flex-wrap gap-2.5 pt-1">
               <button
-                onClick={() => onStartPaper(audioPaper, 'exam')}
+                onClick={() => onGoTeacher('pages')}
                 className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#B91C1C] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#991B1B]"
               >
                 <Mic className="h-4 w-4" />
-                刷老师原声押题卷（90 题）
+                进入「老师重点」独立一栏
               </button>
               <button
-                onClick={() => onGoKnowledge('audio')}
+                onClick={() => onStartPaper(audioPaper, 'exam')}
                 className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-[#B91C1C]/35 bg-[#FEF2F2] px-4 py-2.5 text-sm font-semibold text-[#991B1B] transition hover:bg-[#FEE2E2]"
               >
                 <Flame className="h-4 w-4" />
-                看三大押题清单（会议/著作/两论）
+                刷老师原声押题卷（90 题）
               </button>
               <button
                 onClick={() => onStartPaper(realAPaper, 'exam')}
@@ -123,9 +127,32 @@ export const Dashboard: React.FC<DashboardProps> = ({
 
       {/* 4 项学习进度指标 */}
       <section className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <div className="rounded-xl border border-[#E7DFD3] bg-white p-4 shadow-xs">
+        <button
+          onClick={() => onGoTeacher('pages')}
+          className="cursor-pointer rounded-xl border border-[#DFB4AD] bg-[#FFFDFB] p-4 text-left shadow-xs transition hover:border-[#B91C1C]/60"
+        >
+          <div className="flex items-center justify-between text-xs font-semibold text-[#991B1B]">
+            <span>老师逐页重点已背</span>
+            <Mic className="h-4 w-4 text-[#B91C1C]" />
+          </div>
+          <div className="mt-2 flex items-baseline gap-1.5">
+            <span className="text-2xl font-bold text-[#B91C1C]">{teacherCheckedCount}</span>
+            <span className="text-xs text-[#78716C]">/ {TEACHER_PAGE_NOTES.length} 条</span>
+          </div>
+          <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#F3E8E5]">
+            <div
+              className="h-full rounded-full bg-[#B91C1C] transition-all"
+              style={{ width: `${Math.round((teacherCheckedCount / TEACHER_PAGE_NOTES.length) * 100)}%` }}
+            />
+          </div>
+        </button>
+
+        <button
+          onClick={() => onGoKnowledge('chapters')}
+          className="cursor-pointer rounded-xl border border-[#E7DFD3] bg-white p-4 text-left shadow-xs transition hover:border-[#1E3A5F]/40"
+        >
           <div className="flex items-center justify-between text-xs font-medium text-[#78716C]">
-            <span>已掌握核心考点</span>
+            <span>已掌握总库考点</span>
             <BookOpen className="h-4 w-4 text-[#1E3A5F]" />
           </div>
           <div className="mt-2 flex items-baseline gap-1.5">
@@ -138,7 +165,7 @@ export const Dashboard: React.FC<DashboardProps> = ({
               style={{ width: `${Math.round((masteredKpCount / KNOWLEDGE_POINTS.length) * 100)}%` }}
             />
           </div>
-        </div>
+        </button>
 
         <div className="rounded-xl border border-[#E7DFD3] bg-white p-4 shadow-xs">
           <div className="flex items-center justify-between text-xs font-medium text-[#78716C]">
@@ -165,18 +192,6 @@ export const Dashboard: React.FC<DashboardProps> = ({
             <span className="text-xs text-[#78716C]">题未掌握</span>
           </div>
           <p className="mt-2 text-xs text-[#1E3A5F] underline-offset-2 hover:underline">点击进入错题本重练 →</p>
-        </button>
-
-        <button
-          onClick={() => onGoKnowledge('audio')}
-          className="cursor-pointer rounded-xl border border-[#E6C7C2] bg-[#FFFDFB] p-4 text-left shadow-xs transition hover:border-[#B91C1C]/50"
-        >
-          <div className="flex items-center justify-between text-xs font-medium text-[#991B1B]">
-            <span>冲刺提分路径</span>
-            <CheckCircle2 className="h-4 w-4 text-[#B91C1C]" />
-          </div>
-          <div className="mt-2 text-sm font-semibold text-[#1F2329]">原声押题 → 刷 4 套卷 → 扫错题</div>
-          <p className="mt-1.5 text-xs text-[#78716C]">重仓毛思想（1–4章）与 12 次会议</p>
         </button>
       </section>
 

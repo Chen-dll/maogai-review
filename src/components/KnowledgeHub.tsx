@@ -1,9 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   AlertTriangle,
-  BookMarked,
+  ArrowRight,
   BookOpen,
-  Brain,
   CheckCircle2,
   Eye,
   EyeOff,
@@ -16,21 +15,22 @@ import {
 } from 'lucide-react';
 import { ALL_QUESTIONS } from '../data';
 import {
-  AUDIO_SPRINT_DATA,
   CHAPTERS,
   COMPARISON_MATRICES,
   KNOWLEDGE_POINTS,
   QUALIFIER_TABLES,
 } from '../data/knowledgeBase';
 import { KnowledgePoint } from '../types/exam';
+import { TeacherSubTab } from './TeacherFocus';
 
-export type KnowledgeTab = 'audio' | 'chapters' | 'qualifiers' | 'compare';
+export type KnowledgeTab = 'chapters' | 'qualifiers' | 'compare';
 
 interface KnowledgeHubProps {
   initialTab?: KnowledgeTab;
   focusKnowledgeId?: number | null;
   masteredIds: number[];
   onToggleMastered: (kpId: number) => void;
+  onGoTeacher: (subTab?: TeacherSubTab) => void;
 }
 
 /**
@@ -82,6 +82,7 @@ export const KnowledgeHub: React.FC<KnowledgeHubProps> = ({
   focusKnowledgeId,
   masteredIds,
   onToggleMastered,
+  onGoTeacher,
 }) => {
   const [tab, setTab] = useState<KnowledgeTab>(initialTab);
   const [selectedChapter, setSelectedChapter] = useState<string>('all');
@@ -90,8 +91,6 @@ export const KnowledgeHub: React.FC<KnowledgeHubProps> = ({
   const [clozeMode, setClozeMode] = useState(false);
   const [maskAnswers, setMaskAnswers] = useState(false);
   const [revealedRows, setRevealedRows] = useState<Record<string, boolean>>({});
-  const [maskAudioSelfTest, setMaskAudioSelfTest] = useState(false);
-  const [revealedAudio, setRevealedAudio] = useState<Record<string, boolean>>({});
   const [expandedQuestionsKp, setExpandedQuestionsKp] = useState<number | null>(null);
 
   useEffect(() => {
@@ -142,11 +141,6 @@ export const KnowledgeHub: React.FC<KnowledgeHubProps> = ({
     }
     return m;
   }, []);
-
-  const toggleAudioReveal = (key: string) => {
-    if (!maskAudioSelfTest) return;
-    setRevealedAudio((prev) => ({ ...prev, [key]: !prev[key] }));
-  };
 
   const renderKpCard = (kp: KnowledgePoint) => {
     const chapter = CHAPTERS.find((c) => c.id === kp.chapterId);
@@ -312,21 +306,31 @@ export const KnowledgeHub: React.FC<KnowledgeHubProps> = ({
 
   return (
     <div className="space-y-5">
+      {/* 直达「老师重点」独立栏目提示条 */}
+      <button
+        onClick={() => onGoTeacher('pages')}
+        className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-2xl border border-[#DFB4AD] bg-gradient-to-r from-[#FFF8F6] to-[#FEF2F2] px-5 py-3.5 text-left transition hover:border-[#B91C1C]/60"
+      >
+        <div className="flex items-center gap-3">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#B91C1C] text-white">
+            <Mic className="h-4 w-4" />
+          </div>
+          <div>
+            <div className="text-sm font-bold text-[#991B1B]">
+              想专攻老师 92 分钟原声划的重点（P1→P264 逐页勾画 + 三大押题清单）？
+            </div>
+            <div className="text-xs text-[#7F1D1D]/80">
+              已单独拆分为顶部独立一栏「老师重点」，支持逐页打卡背诵与一键挖空自测
+            </div>
+          </div>
+        </div>
+        <ArrowRight className="h-4 w-4 shrink-0 text-[#B91C1C]" />
+      </button>
+
       {/* 顶部模式切换与搜索栏 */}
       <div className="flex flex-col gap-4 rounded-2xl border border-[#E7DFD3] bg-white p-5 shadow-xs">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap gap-2">
-            <button
-              onClick={() => setTab('audio')}
-              className={`inline-flex cursor-pointer items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-semibold transition ${
-                tab === 'audio'
-                  ? 'bg-gradient-to-r from-[#B91C1C] to-[#991B1B] text-white shadow-xs'
-                  : 'border border-[#B91C1C]/30 bg-[#FEF2F2] text-[#991B1B] hover:bg-[#FEE2E2]'
-              }`}
-            >
-              <Mic className="h-4 w-4" />
-              老师原声三大押题专训
-            </button>
             <button
               onClick={() => setTab('chapters')}
               className={`inline-flex cursor-pointer items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-semibold transition ${
@@ -336,7 +340,7 @@ export const KnowledgeHub: React.FC<KnowledgeHubProps> = ({
               }`}
             >
               <BookOpen className="h-4 w-4" />
-              {KNOWLEDGE_POINTS.length} 个核心考点精讲
+              {KNOWLEDGE_POINTS.length} 个全书核心考点
             </button>
             <button
               onClick={() => setTab('qualifiers')}
@@ -361,23 +365,6 @@ export const KnowledgeHub: React.FC<KnowledgeHubProps> = ({
               易混淆对比矩阵
             </button>
           </div>
-
-          {tab === 'audio' && (
-            <button
-              onClick={() => {
-                setMaskAudioSelfTest((v) => !v);
-                setRevealedAudio({});
-              }}
-              className={`inline-flex cursor-pointer items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold transition ${
-                maskAudioSelfTest
-                  ? 'bg-[#B91C1C] text-white'
-                  : 'border border-[#B91C1C]/30 bg-[#FEF2F2] text-[#991B1B]'
-              }`}
-            >
-              {maskAudioSelfTest ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
-              {maskAudioSelfTest ? '已开启押题自测遮罩（点击揭晓）' : '遮盖押题答案自测'}
-            </button>
-          )}
 
           {tab === 'chapters' && (
             <button
@@ -434,7 +421,7 @@ export const KnowledgeHub: React.FC<KnowledgeHubProps> = ({
                 }`}
               >
                 <Mic className="h-3.5 w-3.5" />
-                {onlyAudio ? `已筛选：老师录音划重点（${audioKpCount}）` : `只看老师录音划重点（${audioKpCount}）`}
+                {onlyAudio ? `已筛选：录音划重点（${audioKpCount}）` : `只看录音划重点（${audioKpCount}）`}
               </button>
             </div>
             <div className="flex flex-wrap gap-1.5">
@@ -465,189 +452,6 @@ export const KnowledgeHub: React.FC<KnowledgeHubProps> = ({
           </div>
         )}
       </div>
-
-      {/* 内容区 0：老师原声三大押题专训 */}
-      {tab === 'audio' && (
-        <div className="space-y-6">
-          {/* 顶部重磅考情与机读卡铁律 */}
-          <section className="rounded-2xl border border-[#E6C7C2] bg-gradient-to-br from-[#FFF9F7] to-[#FEF2F2] p-5 shadow-xs">
-            <div className="flex items-start gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#B91C1C] text-white">
-                <Mic className="h-5 w-5" />
-              </div>
-              <div className="space-y-2">
-                <h2 className="text-base font-extrabold text-[#991B1B]">
-                  92 分钟老师期末划重点原声核心情报（直击真题库）
-                </h2>
-                <p className="text-sm font-semibold leading-relaxed text-[#7F1D1D]">
-                  {AUDIO_SPRINT_DATA.weightAlert}
-                </p>
-                <div className="mt-2 rounded-xl border border-amber-200 bg-white/90 p-3.5 text-xs leading-relaxed text-[#44403C]">
-                  <div className="mb-1.5 font-bold text-[#B91C1C]">📌 考场机读卡填涂铁律（务必看清防 0 分）：</div>
-                  <ul className="list-disc space-y-1 pl-4">
-                    {AUDIO_SPRINT_DATA.examRules.map((rule, i) => (
-                      <li key={i}>{rule}</li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* 押题清单 1：12 次必考党的重大会议代码解码 */}
-          <section className="overflow-hidden rounded-2xl border border-[#E7DFD3] bg-white shadow-xs">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EFEAE2] bg-[#FAF8F5] px-5 py-4">
-              <div>
-                <h3 className="text-base font-bold text-[#1F2329]">
-                  押题清单 1：老师口述 12 次必考党的重大会议代码全解码（+ 3 次必考革命会议）
-                </h3>
-                <p className="mt-0.5 text-xs text-[#78716C]">
-                  老师在真题库中直接看到的题干/选项高频会议，专考“哪次会议干了什么事”防张冠李戴！
-                </p>
-              </div>
-              <span className="rounded-full bg-[#1E3A5F] px-3 py-1 text-xs font-bold text-white">
-                代码 2.1 ~ 13.4 全核实
-              </span>
-            </div>
-            <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs sm:text-sm">
-                <thead>
-                  <tr className="border-b border-[#EFEAE2] bg-[#FFFDFB] text-xs text-[#78716C]">
-                    <th className="w-16 px-4 py-3 font-semibold">代码</th>
-                    <th className="w-40 px-4 py-3 font-semibold">会议名称 / 年份</th>
-                    <th className="px-4 py-3 font-semibold">核心决策与教材对应</th>
-                    <th className="w-64 px-4 py-3 font-semibold">张冠李戴避坑</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-[#F5F0E8]">
-                  {[...AUDIO_SPRINT_DATA.meetings, ...AUDIO_SPRINT_DATA.extraMeetings].map((m) => {
-                    const key = `m-${m.code}`;
-                    const masked = maskAudioSelfTest && !revealedAudio[key];
-                    return (
-                      <tr
-                        key={m.code}
-                        onClick={() => toggleAudioReveal(key)}
-                        className={maskAudioSelfTest ? 'cursor-pointer hover:bg-[#FAF8F5]' : ''}
-                      >
-                        <td className="px-4 py-3 font-mono font-bold text-[#B91C1C]">{m.code}</td>
-                        <td className="px-4 py-3">
-                          <div className="font-bold text-[#1E3A5F]">{m.name}</div>
-                          <div className="text-[11px] text-[#78716C]">
-                            {m.year} {m.textbookPage ? `· ${m.textbookPage}` : ''}
-                          </div>
-                        </td>
-                        <td className="px-4 py-3 leading-relaxed text-[#292524]">
-                          {masked ? (
-                            <span className="inline-block rounded bg-[#E7E0D5] px-3 py-1 text-xs text-[#78716C] select-none">
-                              点击揭晓该会议核心决议
-                            </span>
-                          ) : (
-                            m.coreDecision
-                          )}
-                        </td>
-                        <td className="px-4 py-3 text-xs leading-relaxed text-amber-900">
-                          {masked ? '•••' : m.trap}
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
-          </section>
-
-          {/* 押题清单 2：6 部必考毛泽东代表著作 */}
-          <section className="space-y-3">
-            <div className="flex items-center gap-2">
-              <BookMarked className="h-5 w-5 text-[#B91C1C]" />
-              <h3 className="text-base font-bold text-[#1F2329]">
-                押题清单 2：老师点名 6 部必考毛泽东著作（题干直出，只需秒判核心观点）
-              </h3>
-            </div>
-            <div className="grid gap-4 md:grid-cols-2">
-              {AUDIO_SPRINT_DATA.works.map((w, idx) => {
-                const key = `w-${idx}`;
-                const masked = maskAudioSelfTest && !revealedAudio[key];
-                return (
-                  <div
-                    key={w.title}
-                    onClick={() => toggleAudioReveal(key)}
-                    className={`rounded-2xl border border-[#E7DFD3] bg-white p-4 shadow-xs transition ${
-                      maskAudioSelfTest ? 'cursor-pointer hover:border-[#B91C1C]/40' : ''
-                    }`}
-                  >
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h4 className="text-sm font-extrabold text-[#1E3A5F]">{w.title}</h4>
-                      <span className="rounded bg-[#F5F0E8] px-2 py-0.5 text-[11px] font-medium text-[#57534E]">
-                        {w.year} · {w.period}
-                      </span>
-                    </div>
-                    <div className="mt-2.5 text-xs leading-relaxed text-[#292524]">
-                      {masked ? (
-                        <span className="inline-block rounded bg-[#E7E0D5] px-3 py-1 text-xs text-[#78716C] select-none">
-                          点击揭晓核心观点
-                        </span>
-                      ) : (
-                        <>
-                          <p className="font-medium text-[#1F2329]">{w.corePoint}</p>
-                          <p className="mt-2 rounded-lg bg-amber-50 px-2.5 py-1.5 text-amber-900">
-                            ⚠️ {w.trap}
-                          </p>
-                        </>
-                      )}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </section>
-
-          {/* 押题清单 3：《实践论》《矛盾论》四大哲学原题原理 */}
-          <section className="space-y-3">
-            <div className="flex items-center gap-2">
-              <Brain className="h-5 w-5 text-[#1E3A5F]" />
-              <h3 className="text-base font-bold text-[#1F2329]">
-                押题清单 3：《实践论》《矛盾论》4 大马原哲学联动考点（含老师亲口例题！）
-              </h3>
-            </div>
-            <div className="grid gap-4 md:grid-cols-2">
-              {AUDIO_SPRINT_DATA.philosophy.map((p, idx) => {
-                const key = `p-${idx}`;
-                const masked = maskAudioSelfTest && !revealedAudio[key];
-                return (
-                  <div
-                    key={p.topic}
-                    onClick={() => toggleAudioReveal(key)}
-                    className={`rounded-2xl border border-[#DCE4EE] bg-white p-4 shadow-xs ${
-                      maskAudioSelfTest ? 'cursor-pointer hover:border-[#1E3A5F]' : ''
-                    }`}
-                  >
-                    <div className="flex items-center gap-2">
-                      <span className="rounded-md bg-[#1E3A5F] px-2 py-0.5 text-xs font-bold text-white">
-                        {p.work}
-                      </span>
-                      <h4 className="text-sm font-extrabold text-[#1F2329]">{p.topic}</h4>
-                    </div>
-                    <p className="mt-2.5 text-xs leading-relaxed text-[#292524]">{p.coreRule}</p>
-                    <div className="mt-3 rounded-xl border border-[#E6C7C2] bg-[#FFF8F6] p-3 text-xs">
-                      <div className="font-semibold text-[#991B1B]">{p.classicQuestion}</div>
-                      <div className="mt-1.5 font-bold text-emerald-800">
-                        {masked ? (
-                          <span className="inline-block rounded bg-[#E7E0D5] px-2.5 py-0.5 text-[#78716C] select-none">
-                            点击揭晓秒杀答案
-                          </span>
-                        ) : (
-                          `✅ 秒杀答案：${p.answerKey}`
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </section>
-        </div>
-      )}
 
       {/* 内容区 1：42 核心考点 */}
       {tab === 'chapters' && (

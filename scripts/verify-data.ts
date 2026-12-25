@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { ALL_PAPERS, ALL_QUESTIONS, generateRandomExam, gradeExam, isAnswerCorrect } from '../src/data';
 import { AUDIO_SPRINT_DATA, CHAPTERS, KNOWLEDGE_POINTS } from '../src/data/knowledgeBase';
+import { TEACHER_PAGE_NOTES } from '../src/data/teacherNotes';
 
 const validChapterIds = new Set(CHAPTERS.map((c) => c.id));
 const validKpIds = new Set(KNOWLEDGE_POINTS.map((k) => k.id));
@@ -21,6 +22,19 @@ assert.equal(AUDIO_SPRINT_DATA.meetings.length, 12, '12 次必考重大会议代
 assert.equal(AUDIO_SPRINT_DATA.extraMeetings.length, 3, '附带 3 次革命会议应为 3 条');
 assert.equal(AUDIO_SPRINT_DATA.works.length, 6, '必考毛泽东代表著作应为 6 部');
 assert.equal(AUDIO_SPRINT_DATA.philosophy.length, 4, '《实践论》《矛盾论》哲学原理应为 4 条');
+
+console.log('1.6 校验老师逐页勾画清单（P1→P264 共 53 条）...');
+assert.equal(TEACHER_PAGE_NOTES.length, 53, '老师逐页勾画清单应为 53 条');
+const noteIdSeen = new Set<string>();
+TEACHER_PAGE_NOTES.forEach((n, idx) => {
+  assert.ok(!noteIdSeen.has(n.id), `重复老师逐页重点 ID: ${n.id}`);
+  noteIdSeen.add(n.id);
+  assert.equal(n.order, idx + 1, `老师逐页重点序号不连续: ${n.id}`);
+  assert.ok(n.keywords.length > 0, `老师逐页重点缺少挖空词: ${n.id}`);
+  if (n.relatedKpId !== undefined) {
+    assert.ok(validKpIds.has(n.relatedKpId), `老师逐页重点关联考点无效: ${n.id} -> ${n.relatedKpId}`);
+  }
+});
 
 console.log('2. 校验 4 套完整试卷共 360 题结构与满分 100 分...');
 assert.equal(ALL_PAPERS.length, 4, '应有 4 套固定试卷');
