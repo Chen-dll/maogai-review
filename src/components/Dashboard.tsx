@@ -51,14 +51,14 @@ export const Dashboard: React.FC<DashboardProps> = ({
           <div className="max-w-2xl space-y-3">
             <div className="inline-flex flex-wrap items-center gap-2 rounded-full bg-[#B91C1C]/10 px-3 py-1 text-xs font-semibold text-[#991B1B]">
               <Sparkles className="h-3.5 w-3.5" />
-              已设独立「老师重点」一栏（P1–P264 逐页勾画 + 三大押题）· {ALL_PAPERS.length} 套卷 {ALL_QUESTIONS.length} 题
+              已设独立「老师重点」一栏（P1–P261/264 逐页勾画 + 三大押题）· {ALL_PAPERS.length} 套卷 {ALL_QUESTIONS.length} 题
             </div>
             <h1 className="text-2xl font-bold tracking-tight text-[#1F2329] sm:text-3xl">
               《毛概》期末全真模拟与原声押题工作台
             </h1>
             <p className="text-sm leading-relaxed text-[#57534E]">
               严格对照期末闭卷结构（单选 40×1 + 多选 10×2 + 判断 40×1 = 90 题 / 100 分）。
-              老师明确提示<strong>毛泽东思想部分占整卷 90%～95%</strong>，建议先刷完顶部独立一栏<strong>「老师重点」</strong>的 53 条逐页勾画和三大押题清单，再刷满 4 套真题与押题卷。
+              老师明确提示<strong>毛泽东思想部分占整卷 90%～95%</strong>，建议先刷完顶部独立一栏<strong>「老师重点」</strong>的 {TEACHER_PAGE_NOTES.length} 条逐页勾画（已对照 2023 版教材 PDF 补齐省略原句）和三大押题清单，再刷满 4 套真题与押题卷。
             </p>
             <div className="flex flex-wrap gap-2.5 pt-1">
               <button

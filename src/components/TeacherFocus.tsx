@@ -265,13 +265,16 @@ export const TeacherFocus: React.FC<TeacherFocusProps> = ({
           <div className="max-w-2xl space-y-2.5">
             <div className="inline-flex items-center gap-1.5 rounded-full bg-[#B91C1C] px-3 py-1 text-xs font-bold text-white shadow-2xs">
               <Mic className="h-3.5 w-3.5" />
-              92 分钟原声录音精整理 · 对照 2023 版教材逐页核实
+              92 分钟原声录音 × 2023 版教材 PDF 逐页复核 · 已补全老师口头省略原句
             </div>
             <h1 className="text-xl font-extrabold tracking-tight text-[#1F2329] sm:text-2xl">
               老师期末划重点专属一栏（每句都是考点）
             </h1>
             <p className="text-sm font-medium leading-relaxed text-[#7F1D1D]">
               {AUDIO_SPRINT_DATA.weightAlert}
+            </p>
+            <p className="text-xs leading-relaxed text-[#57534E]">
+              📖 已逐页对照 2023 版官方教材 PDF 补齐老师上课口头省略的完整句段；后半本不同印次页码相差 1～3 页，卡片已同步标注「PDF 印刷页（录音口播页）」。
             </p>
             <div className="flex flex-wrap gap-2.5 pt-1">
               <button
@@ -330,7 +333,7 @@ export const TeacherFocus: React.FC<TeacherFocusProps> = ({
               }`}
             >
               <BookOpen className="h-4 w-4" />
-              教材逐页勾画（P1→P264 · {TEACHER_PAGE_NOTES.length}条）
+              教材逐页勾画（P1→P261/264 · {TEACHER_PAGE_NOTES.length}条）
             </button>
             <button
               onClick={() => setSubTab('sprint')}
@@ -447,7 +450,7 @@ export const TeacherFocus: React.FC<TeacherFocusProps> = ({
                     : 'bg-[#F5F0E8] text-[#57534E] hover:bg-[#E7DFD3]'
                 }`}
               >
-                中特精简版（P119–P264 · {zhongteCount} 条）
+                中特精简版（P119–P261/264 · {zhongteCount} 条）
               </button>
               <button
                 onClick={() => setPartFilter('unchecked')}
@@ -464,13 +467,13 @@ export const TeacherFocus: React.FC<TeacherFocusProps> = ({
         )}
       </div>
 
-      {/* 子区 1：按教材页码逐页勾画清单（53 条） */}
+      {/* 子区 1：按教材页码逐页勾画清单 */}
       {subTab === 'pages' && (
         <div className="space-y-3.5">
           {filteredNotes.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-[#D6CCC2] bg-white p-10 text-center text-sm text-[#78716C]">
               {partFilter === 'unchecked' && query.trim() === ''
-                ? '🎉 太棒了！老师逐页勾画的 53 条重点你已全部打卡背完！'
+                ? `🎉 太棒了！老师逐页勾画的 ${TEACHER_PAGE_NOTES.length} 条重点你已全部打卡背完！`
                 : `未找到匹配“${query}”的条目，请更换关键词。`}
             </div>
           ) : (

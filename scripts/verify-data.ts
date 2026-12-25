@@ -15,6 +15,10 @@ for (const kp of KNOWLEDGE_POINTS) {
   assert.ok(validChapterIds.has(kp.chapterId), `考点 ${kp.id} 章节无效: ${kp.chapterId}`);
   assert.ok(kp.coreText.length > 20, `考点 ${kp.id} 原文过短`);
   assert.ok(kp.keywords.length > 0, `考点 ${kp.id} 缺少挖空关键词`);
+  assert.ok(
+    kp.keywords.every((kw) => kp.coreText.includes(kw)),
+    `考点 ${kp.id} 存在未命中正文的关键词: ${kp.keywords.filter((kw) => !kp.coreText.includes(kw)).join(', ')}`
+  );
 }
 
 console.log('1.5 校验老师原声三大押题专训数据完整性...');
@@ -22,9 +26,27 @@ assert.equal(AUDIO_SPRINT_DATA.meetings.length, 12, '12 次必考重大会议代
 assert.equal(AUDIO_SPRINT_DATA.extraMeetings.length, 3, '附带 3 次革命会议应为 3 条');
 assert.equal(AUDIO_SPRINT_DATA.works.length, 6, '必考毛泽东代表著作应为 6 部');
 assert.equal(AUDIO_SPRINT_DATA.philosophy.length, 4, '《实践论》《矛盾论》哲学原理应为 4 条');
+for (const m of [...AUDIO_SPRINT_DATA.meetings, ...AUDIO_SPRINT_DATA.extraMeetings]) {
+  assert.ok(
+    m.keywords.every((kw) => m.coreDecision.includes(kw)),
+    `会议 ${m.name} 存在未命中关键词: ${m.keywords.filter((kw) => !m.coreDecision.includes(kw)).join(', ')}`
+  );
+}
+for (const w of AUDIO_SPRINT_DATA.works) {
+  assert.ok(
+    w.keywords.every((kw) => w.corePoint.includes(kw)),
+    `著作 ${w.title} 存在未命中关键词: ${w.keywords.filter((kw) => !w.corePoint.includes(kw)).join(', ')}`
+  );
+}
+for (const p of AUDIO_SPRINT_DATA.philosophy) {
+  assert.ok(
+    p.keywords.every((kw) => p.coreRule.includes(kw)),
+    `哲学原理 ${p.topic} 存在未命中关键词: ${p.keywords.filter((kw) => !p.coreRule.includes(kw)).join(', ')}`
+  );
+}
 
-console.log('1.6 校验老师逐页勾画清单（P1→P264 共 53 条）...');
-assert.equal(TEACHER_PAGE_NOTES.length, 53, '老师逐页勾画清单应为 53 条');
+console.log('1.6 校验老师逐页勾画清单（P1→P261/264 共 54 条，含 PDF 原文补全）...');
+assert.equal(TEACHER_PAGE_NOTES.length, 54, '老师逐页勾画清单应为 54 条');
 const noteIdSeen = new Set<string>();
 TEACHER_PAGE_NOTES.forEach((n, idx) => {
   assert.ok(!noteIdSeen.has(n.id), `重复老师逐页重点 ID: ${n.id}`);
