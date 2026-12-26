@@ -13,7 +13,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 1,
     "type": "single",
-    "stem": "毛泽东首次明确提出\"马克思主义中国化\"命题的会议是（　）。",
+    "stem": "毛泽东首次明确提出\"马克思主义中国化\"命题的会议是（ ）。",
     "options": [
       {
         "key": "A",
@@ -47,7 +47,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 2,
     "type": "single",
-    "stem": "马克思主义中国化时代化的科学内涵不包括（　）。",
+    "stem": "马克思主义中国化时代化的科学内涵不包括（ ）。",
     "options": [
       {
         "key": "A",
@@ -81,7 +81,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 3,
     "type": "single",
-    "stem": "毛泽东思想形成的时代主题是（　）。",
+    "stem": "毛泽东思想形成的时代主题是（ ）。",
     "options": [
       {
         "key": "A",
@@ -115,7 +115,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 4,
     "type": "single",
-    "stem": "毛泽东思想形成发展的理论基础是（　）。",
+    "stem": "毛泽东思想形成发展的理论基础是（ ）。",
     "options": [
       {
         "key": "A",
@@ -149,7 +149,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 5,
     "type": "single",
-    "stem": "毛泽东思想形成发展的实践基础是（　）。",
+    "stem": "毛泽东思想形成发展的实践基础是（ ）。",
     "options": [
       {
         "key": "A",
@@ -183,7 +183,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 6,
     "type": "single",
-    "stem": "毛泽东思想的精髓是（　）。",
+    "stem": "毛泽东思想的精髓是（ ）。",
     "options": [
       {
         "key": "A",
@@ -217,7 +217,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 7,
     "type": "single",
-    "stem": "\"一切为了群众，一切依靠群众，从群众中来，到群众中去\"指的是（　）。",
+    "stem": "\"一切为了群众，一切依靠群众，从群众中来，到群众中去\"指的是（ ）。",
     "options": [
       {
         "key": "A",
@@ -251,7 +251,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 8,
     "type": "single",
-    "stem": "区别新旧两种不同范畴民主主义革命的根本标志是（　）。",
+    "stem": "区别新旧两种不同范畴民主主义革命的根本标志是（ ）。",
     "options": [
       {
         "key": "A",
@@ -285,7 +285,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 9,
     "type": "single",
-    "stem": "新民主主义革命的性质是（　）。",
+    "stem": "新民主主义革命的性质是（ ）。",
     "options": [
       {
         "key": "A",
@@ -319,7 +319,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 10,
     "type": "single",
-    "stem": "新民主主义革命的前途是（　）。",
+    "stem": "新民主主义革命的前途是（ ）。",
     "options": [
       {
         "key": "A",
@@ -353,7 +353,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 11,
     "type": "single",
-    "stem": "中国革命的中心问题是（　）。",
+    "stem": "中国革命的中心问题是（ ）。",
     "options": [
       {
         "key": "A",
@@ -387,7 +387,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 12,
     "type": "single",
-    "stem": "中国革命的基本问题是（　）。",
+    "stem": "中国革命的基本问题是（ ）。",
     "options": [
       {
         "key": "A",
@@ -421,7 +421,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 13,
     "type": "single",
-    "stem": "新民主主义革命最基本的动力是（c　）。",
+    "stem": "新民主主义革命最基本的动力是（ ）。",
     "options": [
       {
         "key": "A",
@@ -455,7 +455,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 14,
     "type": "single",
-    "stem": "新民主主义革命的主力军是（　）。",
+    "stem": "新民主主义革命的主力军是（ ）。",
     "options": [
       {
         "key": "A",
@@ -489,7 +489,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 15,
     "type": "single",
-    "stem": "新民主主义革命的首要对象是（　）。",
+    "stem": "新民主主义革命的首要对象是（ ）。",
     "options": [
       {
         "key": "A",
@@ -523,7 +523,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 16,
     "type": "single",
-    "stem": "新民主主义国家的国体是（　）。",
+    "stem": "新民主主义国家的国体是（ ）。",
     "options": [
       {
         "key": "A",
@@ -558,7 +558,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 17,
     "type": "single",
-    "stem": "与新民主主义国体相适应的政体是（　）。",
+    "stem": "与新民主主义国体相适应的政体是（ ）。",
     "options": [
       {
         "key": "A",
@@ -592,7 +592,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 18,
     "type": "single",
-    "stem": "新民主主义经济纲领中极具特色的一项内容是（　）。",
+    "stem": "新民主主义经济纲领中极具特色的一项内容是（ ）。",
     "options": [
       {
         "key": "A",
@@ -626,7 +626,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 19,
     "type": "single",
-    "stem": "新民主主义文化的特征不包括（　）。",
+    "stem": "新民主主义文化的特征不包括（ ）。",
     "options": [
       {
         "key": "A",
@@ -660,7 +660,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 20,
     "type": "single",
-    "stem": "新民主主义革命的三大法宝是（　）。",
+    "stem": "新民主主义革命的三大法宝是（ ）。",
     "options": [
       {
         "key": "A",
@@ -694,7 +694,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 21,
     "type": "single",
-    "stem": "新民主主义社会的性质是（　）。",
+    "stem": "新民主主义社会的性质是（ ）。",
     "options": [
       {
         "key": "A",
@@ -728,7 +728,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 22,
     "type": "single",
-    "stem": "党在过渡时期总路线的主体是（　）。",
+    "stem": "党在过渡时期总路线的主体是（ ）。",
     "options": [
       {
         "key": "A",
@@ -763,7 +763,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 23,
     "type": "single",
-    "stem": "农业社会主义改造中具有半社会主义性质的阶段是（　）。",
+    "stem": "农业社会主义改造中具有半社会主义性质的阶段是（ ）。",
     "options": [
       {
         "key": "A",
@@ -797,7 +797,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 24,
     "type": "single",
-    "stem": "对资本主义工商业进行社会主义改造采取的方法是（　）。",
+    "stem": "对资本主义工商业进行社会主义改造采取的方法是（ ）。",
     "options": [
       {
         "key": "A",
@@ -831,7 +831,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 25,
     "type": "single",
-    "stem": "\"四马分肥\"中资方红利大体占（　）。",
+    "stem": "\"四马分肥\"中资方红利大体占（ ）。",
     "options": [
       {
         "key": "A",
@@ -865,7 +865,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 26,
     "type": "single",
-    "stem": "《论十大关系》确定的基本方针是（　）。",
+    "stem": "《论十大关系》确定的基本方针是（ ）。",
     "options": [
       {
         "key": "A",
@@ -899,7 +899,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 27,
     "type": "single",
-    "stem": "敌我矛盾的性质是（　）。",
+    "stem": "敌我矛盾的性质是（ ）。",
     "options": [
       {
         "key": "A",
@@ -933,7 +933,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 28,
     "type": "single",
-    "stem": "解决人民内部矛盾采用的方法是（　）。",
+    "stem": "解决人民内部矛盾采用的方法是（ ）。",
     "options": [
       {
         "key": "A",
@@ -967,7 +967,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 29,
     "type": "single",
-    "stem": "解决政治思想领域人民内部矛盾的方针是（　）。",
+    "stem": "解决政治思想领域人民内部矛盾的方针是（ ）。",
     "options": [
       {
         "key": "A",
@@ -1002,7 +1002,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 30,
     "type": "single",
-    "stem": "\"三个主体、三个补充\"的提出者是（　）。",
+    "stem": "\"三个主体、三个补充\"的提出者是（ ）。",
     "options": [
       {
         "key": "A",
@@ -1036,7 +1036,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 31,
     "type": "single",
-    "stem": "邓小平理论首要的基本理论问题是（　）。",
+    "stem": "邓小平理论首要的基本理论问题是（ ）。",
     "options": [
       {
         "key": "A",
@@ -1070,7 +1070,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 32,
     "type": "single",
-    "stem": "社会主义本质是（　）。",
+    "stem": "社会主义本质是（ ）。",
     "options": [
       {
         "key": "A",
@@ -1105,7 +1105,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 33,
     "type": "single",
-    "stem": "社会主义初级阶段是（　）。",
+    "stem": "社会主义初级阶段是（ ）。",
     "options": [
       {
         "key": "A",
@@ -1140,7 +1140,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 34,
     "type": "single",
-    "stem": "四项基本原则是（　）。",
+    "stem": "四项基本原则是（ ）。",
     "options": [
       {
         "key": "A",
@@ -1174,7 +1174,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 35,
     "type": "single",
-    "stem": "\"发展才是硬道理\"的提出者是（　）。",
+    "stem": "\"发展才是硬道理\"的提出者是（ ）。",
     "options": [
       {
         "key": "A",
@@ -1208,7 +1208,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 36,
     "type": "single",
-    "stem": "改革是（　）。",
+    "stem": "改革是（ ）。",
     "options": [
       {
         "key": "A",
@@ -1242,7 +1242,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 37,
     "type": "single",
-    "stem": "\"一国两制\"的核心是（　）。",
+    "stem": "\"一国两制\"的核心是（ ）。",
     "options": [
       {
         "key": "A",
@@ -1276,7 +1276,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 38,
     "type": "single",
-    "stem": "科学发展观的核心立场是（　）。",
+    "stem": "科学发展观的核心立场是（ ）。",
     "options": [
       {
         "key": "A",
@@ -1310,7 +1310,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 39,
     "type": "single",
-    "stem": "社会和谐是（　）。",
+    "stem": "社会和谐是（ ）。",
     "options": [
       {
         "key": "A",
@@ -1344,7 +1344,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 40,
     "type": "single",
-    "stem": "台湾问题的性质是（　）。",
+    "stem": "台湾问题的性质是（ ）。",
     "options": [
       {
         "key": "A",
@@ -1378,7 +1378,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 41,
     "type": "multi",
-    "stem": "马克思主义中国化时代化的理论成果包括（　）。",
+    "stem": "马克思主义中国化时代化的理论成果包括（ ）。",
     "options": [
       {
         "key": "A",
@@ -1416,7 +1416,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 42,
     "type": "multi",
-    "stem": "毛泽东思想活的灵魂包括（　）。",
+    "stem": "毛泽东思想活的灵魂包括（ ）。",
     "options": [
       {
         "key": "A",
@@ -1452,7 +1452,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 43,
     "type": "multi",
-    "stem": "毛泽东思想形成发展的历史条件包括（　）。",
+    "stem": "毛泽东思想形成发展的历史条件包括（ ）。",
     "options": [
       {
         "key": "A",
@@ -1488,7 +1488,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 44,
     "type": "multi",
-    "stem": "新民主主义革命的动力包括（　）。",
+    "stem": "新民主主义革命的动力包括（ ）。",
     "options": [
       {
         "key": "A",
@@ -1525,7 +1525,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 45,
     "type": "multi",
-    "stem": "新民主主义革命的三大法宝是（　）。",
+    "stem": "新民主主义革命的三大法宝是（ ）。",
     "options": [
       {
         "key": "A",
@@ -1561,7 +1561,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 46,
     "type": "multi",
-    "stem": "新民主主义经济纲领包括（　）。",
+    "stem": "新民主主义经济纲领包括（ ）。",
     "options": [
       {
         "key": "A",
@@ -1597,7 +1597,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 47,
     "type": "multi",
-    "stem": "党在过渡时期总路线\"一化三改\"中的\"三改\"是指（　）。",
+    "stem": "党在过渡时期总路线\"一化三改\"中的\"三改\"是指（ ）。",
     "options": [
       {
         "key": "A",
@@ -1634,7 +1634,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 48,
     "type": "multi",
-    "stem": "正确处理人民内部矛盾的具体方针包括（　）。",
+    "stem": "正确处理人民内部矛盾的具体方针包括（ ）。",
     "options": [
       {
         "key": "A",
@@ -1672,7 +1672,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 49,
     "type": "multi",
-    "stem": "中国特色社会主义理论体系包括（　）。",
+    "stem": "中国特色社会主义理论体系包括（ ）。",
     "options": [
       {
         "key": "A",
@@ -1709,7 +1709,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 50,
     "type": "multi",
-    "stem": "科学发展观的科学内涵包括（　）。",
+    "stem": "科学发展观的科学内涵包括（ ）。",
     "options": [
       {
         "key": "A",
@@ -1746,7 +1746,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 51,
     "type": "judge",
-    "stem": "1938 年毛泽东在党的六届六中全会上首次提出\"马克思主义中国化\"命题。（　√）",
+    "stem": "1938 年毛泽东在党的六届六中全会上首次提出\"马克思主义中国化\"命题。（ ）",
     "options": [
       {
         "key": "T",
@@ -1772,7 +1772,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 52,
     "type": "judge",
-    "stem": "中国特色社会主义理论体系包括毛泽东思想。（x　）",
+    "stem": "中国特色社会主义理论体系包括毛泽东思想。（ ）",
     "options": [
       {
         "key": "T",
@@ -1798,7 +1798,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 53,
     "type": "judge",
-    "stem": "毛泽东思想形成的时代主题是和平与发展。（　x）",
+    "stem": "毛泽东思想形成的时代主题是和平与发展。（ ）",
     "options": [
       {
         "key": "T",
@@ -1824,7 +1824,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 54,
     "type": "judge",
-    "stem": "实事求是是毛泽东思想的精髓。（√　）",
+    "stem": "实事求是是毛泽东思想的精髓。（ ）",
     "options": [
       {
         "key": "T",
@@ -1850,7 +1850,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 55,
     "type": "judge",
-    "stem": "群众路线是党的生命线和根本工作路线。（√　）",
+    "stem": "群众路线是党的生命线和根本工作路线。（ ）",
     "options": [
       {
         "key": "T",
@@ -1876,7 +1876,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 56,
     "type": "judge",
-    "stem": "认清中国国情是解决中国革命问题的基本前提。（　√）",
+    "stem": "认清中国国情是解决中国革命问题的基本前提。（ ）",
     "options": [
       {
         "key": "T",
@@ -1902,7 +1902,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 57,
     "type": "judge",
-    "stem": "近代中国最基本的国情是半殖民地半封建社会。（√　）",
+    "stem": "近代中国最基本的国情是半殖民地半封建社会。（ ）",
     "options": [
       {
         "key": "T",
@@ -1928,7 +1928,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 58,
     "type": "judge",
-    "stem": "新民主主义革命是无产阶级社会主义革命。（　x）",
+    "stem": "新民主主义革命是无产阶级社会主义革命。（ ）",
     "options": [
       {
         "key": "T",
@@ -1954,7 +1954,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 59,
     "type": "judge",
-    "stem": "新民主主义革命的前途是资本主义。（x　）",
+    "stem": "新民主主义革命的前途是资本主义。（ ）",
     "options": [
       {
         "key": "T",
@@ -1980,7 +1980,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 60,
     "type": "judge",
-    "stem": "无产阶级领导权是区分新旧民主革命的根本标志。（x　）",
+    "stem": "无产阶级领导权是区分新旧民主革命的根本标志。（ ）",
     "options": [
       {
         "key": "T",
@@ -2006,7 +2006,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 61,
     "type": "judge",
-    "stem": "农民是中国革命最基本的动力。（　√）",
+    "stem": "农民是中国革命最基本的动力。（ ）",
     "options": [
       {
         "key": "T",
@@ -2032,7 +2032,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 62,
     "type": "judge",
-    "stem": "无产阶级是中国革命的主力军。（　√）",
+    "stem": "无产阶级是中国革命的主力军。（ ）",
     "options": [
       {
         "key": "T",
@@ -2058,7 +2058,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 63,
     "type": "judge",
-    "stem": "分清敌友是革命的首要问题。（√　）",
+    "stem": "分清敌友是革命的首要问题。（ ）",
     "options": [
       {
         "key": "T",
@@ -2084,7 +2084,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 64,
     "type": "judge",
-    "stem": "新民主主义革命的实质是党领导下的农民革命。（　x）",
+    "stem": "新民主主义革命的实质是党领导下的农民革命。（ ）",
     "options": [
       {
         "key": "T",
@@ -2110,7 +2110,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 65,
     "type": "judge",
-    "stem": "城市小资产阶级是无产阶级的可靠同盟者。（x　）",
+    "stem": "城市小资产阶级是无产阶级的可靠同盟者。（ ）",
     "options": [
       {
         "key": "T",
@@ -2136,7 +2136,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 66,
     "type": "judge",
-    "stem": "新民主主义文化是民族的、科学的、大众的文化。（　√）",
+    "stem": "新民主主义文化是民族的、科学的、大众的文化。（ ）",
     "options": [
       {
         "key": "T",
@@ -2162,7 +2162,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 67,
     "type": "judge",
-    "stem": "没收官僚资本只具有新民主主义革命性质。（x　）",
+    "stem": "没收官僚资本只具有新民主主义革命性质。（ ）",
     "options": [
       {
         "key": "T",
@@ -2188,7 +2188,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 68,
     "type": "judge",
-    "stem": "三大法宝是统一战线、武装斗争、党的建设x。（　√）",
+    "stem": "三大法宝是统一战线、武装斗争、党的建设。（ ）",
     "options": [
       {
         "key": "T",
@@ -2214,7 +2214,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 69,
     "type": "judge",
-    "stem": "新民主主义社会是一个独立的社会形态。（　）",
+    "stem": "新民主主义社会是一个独立的社会形态。（ ）",
     "options": [
       {
         "key": "T",
@@ -2240,7 +2240,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 70,
     "type": "judge",
-    "stem": "\"一化三改\"中\"一化\"是主体，\"三改\"是两翼。（√　）",
+    "stem": "\"一化三改\"中\"一化\"是主体，\"三改\"是两翼。（ ）",
     "options": [
       {
         "key": "T",
@@ -2266,7 +2266,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 71,
     "type": "judge",
-    "stem": "农业社会主义改造经历互助组、初级社、高级社三个阶段。（√　）",
+    "stem": "农业社会主义改造经历互助组、初级社、高级社三个阶段。（ ）",
     "options": [
       {
         "key": "T",
@@ -2292,7 +2292,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 72,
     "type": "judge",
-    "stem": "对资本主义工商业采取和平赎买的方法。（　√）",
+    "stem": "对资本主义工商业采取和平赎买的方法。（ ）",
     "options": [
       {
         "key": "T",
@@ -2318,7 +2318,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 73,
     "type": "judge",
-    "stem": "和平赎买就是国家一次性支付巨额补偿金。（　x）",
+    "stem": "和平赎买就是国家一次性支付巨额补偿金。（ ）",
     "options": [
       {
         "key": "T",
@@ -2344,7 +2344,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 74,
     "type": "judge",
-    "stem": "\"四马分肥\"中资方红利大体占四分之一。（　√）",
+    "stem": "\"四马分肥\"中资方红利大体占四分之一。（ ）",
     "options": [
       {
         "key": "T",
@@ -2370,7 +2370,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 75,
     "type": "judge",
-    "stem": "《论十大关系》标志党探索中国社会主义建设道路的良好开端。（√　）",
+    "stem": "《论十大关系》标志党探索中国社会主义建设道路的良好开端。（ ）",
     "options": [
       {
         "key": "T",
@@ -2396,7 +2396,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 76,
     "type": "judge",
-    "stem": "敌我矛盾是非对抗性矛盾。（x　）",
+    "stem": "敌我矛盾是非对抗性矛盾。（ ）",
     "options": [
       {
         "key": "T",
@@ -2422,7 +2422,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 77,
     "type": "judge",
-    "stem": "工人阶级同民族资产阶级的矛盾属于人民内部矛盾。（√　）",
+    "stem": "工人阶级同民族资产阶级的矛盾属于人民内部矛盾。（ ）",
     "options": [
       {
         "key": "T",
@@ -2448,7 +2448,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 78,
     "type": "judge",
-    "stem": "解决敌我矛盾采用专政方法，解决人民内部矛盾采用民主方法。（　√）",
+    "stem": "解决敌我矛盾采用专政方法，解决人民内部矛盾采用民主方法。（ ）",
     "options": [
       {
         "key": "T",
@@ -2474,7 +2474,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 79,
     "type": "judge",
-    "stem": "科学文化领域实行\"长期共存、互相监督\"的方针。（　x）",
+    "stem": "科学文化领域实行\"长期共存、互相监督\"的方针。（ ）",
     "options": [
       {
         "key": "T",
@@ -2500,7 +2500,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 80,
     "type": "judge",
-    "stem": "\"三个主体、三个补充\"是陈云提出的。（√　）",
+    "stem": "\"三个主体、三个补充\"是陈云提出的。（ ）",
     "options": [
       {
         "key": "T",
@@ -2526,7 +2526,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 81,
     "type": "judge",
-    "stem": "邓小平理论首要的基本问题是什么是社会主义、怎样建设社会主义。（　√）",
+    "stem": "邓小平理论首要的基本问题是什么是社会主义、怎样建设社会主义。（ ）",
     "options": [
       {
         "key": "T",
@@ -2553,7 +2553,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 82,
     "type": "judge",
-    "stem": "社会主义本质是解放和发展生产力，消灭剥削，消除两极分化，最终达到共同富裕。（　√）",
+    "stem": "社会主义本质是解放和发展生产力，消灭剥削，消除两极分化，最终达到共同富裕。（ ）",
     "options": [
       {
         "key": "T",
@@ -2580,7 +2580,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 83,
     "type": "judge",
-    "stem": "改革中始终坚持的两条根本原则是公有制为主体和共同富裕。（√　）",
+    "stem": "改革中始终坚持的两条根本原则是公有制为主体和共同富裕。（ ）",
     "options": [
       {
         "key": "T",
@@ -2606,7 +2606,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 84,
     "type": "judge",
-    "stem": "社会主义初级阶段泛指任何国家进入社会主义都会经历的起始阶段。（x　）",
+    "stem": "社会主义初级阶段泛指任何国家进入社会主义都会经历的起始阶段。（ ）",
     "options": [
       {
         "key": "T",
@@ -2633,7 +2633,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 85,
     "type": "judge",
-    "stem": "四项基本原则是立国之本，改革开放是强国之路。（√　）",
+    "stem": "四项基本原则是立国之本，改革开放是强国之路。（ ）",
     "options": [
       {
         "key": "T",
@@ -2659,7 +2659,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 86,
     "type": "judge",
-    "stem": "改革是社会主义制度的自我完善和发展。（√　）",
+    "stem": "改革是社会主义制度的自我完善和发展。（ ）",
     "options": [
       {
         "key": "T",
@@ -2685,7 +2685,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 87,
     "type": "judge",
-    "stem": "台湾问题是国际关系问题。（　x）",
+    "stem": "台湾问题是国际关系问题。（ ）",
     "options": [
       {
         "key": "T",
@@ -2711,7 +2711,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 88,
     "type": "judge",
-    "stem": "\"三个代表\"重要思想的核心观点是代表先进生产力、先进文化、最广大人民根本利益。（　√）",
+    "stem": "\"三个代表\"重要思想的核心观点是代表先进生产力、先进文化、最广大人民根本利益。（ ）",
     "options": [
       {
         "key": "T",
@@ -2737,7 +2737,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 89,
     "type": "judge",
-    "stem": "科学发展观的根本方法是统筹兼顾。（√　）",
+    "stem": "科学发展观的根本方法是统筹兼顾。（ ）",
     "options": [
       {
         "key": "T",
@@ -2763,7 +2763,7 @@ export const examSelfTest: ExamPaper = {
     "paperId": "self-test",
     "number": 90,
     "type": "judge",
-    "stem": "社会和谐是中国特色社会主义的本质属性。（√　）",
+    "stem": "社会和谐是中国特色社会主义的本质属性。（ ）",
     "options": [
       {
         "key": "T",

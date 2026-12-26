@@ -19,6 +19,7 @@ export const TEACHER_PAGE_NOTES: TeacherPageNote[] = [
     keywords: ['1840 年', '西方列强的入侵和封建统治的腐败', '半殖民地半封建社会'],
     examTip: '最基础的国情定性，切勿与封建社会或资本主义社会混淆（题干写“逐步成为”或“逐步沦为”均正确）。',
     relatedKpId: 1,
+    relatedQuestionIds: ['self-57', 'real-55', 'af-75'],
   },
   {
     id: 'tp-02',
@@ -32,6 +33,7 @@ export const TEACHER_PAGE_NOTES: TeacherPageNote[] = [
     examTip: '老师多次拿来考会议辨析：六届六中是“提出命题”，不是“确立毛泽东思想为指导思想”（那是七大）。',
     multiTag: '必考会议',
     relatedKpId: 1,
+    relatedQuestionIds: ['af-04', 'af-55', 'mock-10', 'self-01', 'self-51'],
   },
   {
     id: 'tp-03',
@@ -44,6 +46,7 @@ export const TEACHER_PAGE_NOTES: TeacherPageNote[] = [
     keywords: ['1945 年', '党的七大', '刘少奇', '《关于修改党章的报告》', '中国化的马克思主义'],
     examTip: '记准报告人是刘少奇，会议是党的七大。',
     relatedKpId: 1,
+    relatedQuestionIds: ['mock-80'],
   },
   {
     id: 'tp-04',
@@ -56,6 +59,7 @@ export const TEACHER_PAGE_NOTES: TeacherPageNote[] = [
     keywords: ['半殖民地半封建的东方大国', '农民占人口的绝大多数'],
     examTip: '老师专门提醒：旧中国占人口绝大多数的是“农民”，绝不是“工人”！',
     relatedKpId: 1,
+    relatedQuestionIds: ['af-01'],
   },
   {
     id: 'tp-05',
@@ -68,6 +72,7 @@ export const TEACHER_PAGE_NOTES: TeacherPageNote[] = [
     keywords: ['什么是社会主义、怎样建设社会主义', '建设什么样的党、怎样建设党', '实现什么样的发展、怎样发展'],
     examTip: '老师特别说明：教材 P12 后半句含新时代课题，但毛概不含习概部分，记住这三个“逐层叠加”的基本问题即可。',
     relatedKpId: 2,
+    relatedQuestionIds: ['real-51', 'self-49', 'self-52', 'mock-01', 'mock-28'],
   },
 
   // ==================== 第一章 毛泽东思想及其历史地位（P15–P37） ====================
@@ -82,6 +87,7 @@ export const TEACHER_PAGE_NOTES: TeacherPageNote[] = [
     keywords: ['19 世纪末 20 世纪初', '帝国主义和无产阶级革命时代', '战争与革命'],
     examTip: '高频与中特对调陷阱：毛泽东思想对应“战争与革命”，邓小平理论之后才对应“和平与发展”。',
     relatedKpId: 3,
+    relatedQuestionIds: ['real-02', 'af-71', 'mock-72', 'self-03', 'self-53'],
   },
   {
     id: 'tp-07',
@@ -95,6 +101,7 @@ export const TEACHER_PAGE_NOTES: TeacherPageNote[] = [
     examTip: '【对照PDF补全】老师上课略过长段概括为“从城市转入农村”，此处已按教材 P17 完整补齐！记住逻辑：先农村根据地积蓄力量，再攻占中心城市。',
     multiTag: 'PDF补全原文',
     relatedKpId: 31,
+    relatedQuestionIds: ['af-05', 'af-73', 'real-63'],
   },
   {
     id: 'tp-08',
@@ -108,6 +115,7 @@ export const TEACHER_PAGE_NOTES: TeacherPageNote[] = [
     examTip: '老师在 P18 和 P44 两次强调！必考多选 4 选 4；记住第一代中央领导集体核心是毛泽东（不是陈独秀）！',
     multiTag: '多选4选4',
     relatedKpId: 32,
+    relatedQuestionIds: ['af-07', 'af-41'],
   },
   {
     id: 'tp-09',
@@ -121,6 +129,7 @@ export const TEACHER_PAGE_NOTES: TeacherPageNote[] = [
     examTip: '【对照PDF补全】老师在 P18 口头略念为“运用了这个和这个”，教材原文正是“运用马克思主义的认识论和辩证法”！务必配合「三大押题清单」中的 4 大马原哲学原理一起背。',
     multiTag: 'PDF补全+必考',
     relatedKpId: 33,
+    relatedQuestionIds: ['real-58', 'af-08', 'af-09', 'af-10', 'af-50', 'af-58', 'af-59', 'af-60'],
   },
   {
     id: 'tp-10',
@@ -134,6 +143,7 @@ export const TEACHER_PAGE_NOTES: TeacherPageNote[] = [
     examTip: '老师原声错题示范：“党的八大确立毛泽东思想为指导思想”——错！是党的七大！',
     multiTag: '必考会议',
     relatedKpId: 3,
+    relatedQuestionIds: ['af-16', 'af-54', 'af-55'],
   },
   {
     id: 'tp-11',
@@ -147,6 +157,7 @@ export const TEACHER_PAGE_NOTES: TeacherPageNote[] = [
     examTip: '【对照PDF补全】老师念成“反对这个、这个、这个”并略过“工农联盟为基础的”；多选 4 选 3 革命对象务必排除“民族资产阶级”；武装斗争主体是“农民”（非工人）。',
     multiTag: '多选4选3',
     relatedKpId: 6,
+    relatedQuestionIds: ['real-11', 'af-22', 'real-63'],
   },
   {
     id: 'tp-12',
@@ -160,6 +171,7 @@ export const TEACHER_PAGE_NOTES: TeacherPageNote[] = [
     examTip: '多选 4 选 3 必考排除“实事求是”（实事求是属于活的灵魂），老师专门翻页对比 P21 与 P27！',
     multiTag: '多选4选3',
     relatedKpId: 10,
+    relatedQuestionIds: ['real-43', 'mock-60', 'self-20', 'self-45', 'self-68'],
   },
   {
     id: 'tp-13',
@@ -173,6 +185,7 @@ export const TEACHER_PAGE_NOTES: TeacherPageNote[] = [
     examTip: '老师明确点名考多选 4 选 4！四个举措一字不漏记住。',
     multiTag: '多选4选4',
     relatedKpId: 31,
+    relatedQuestionIds: ['af-06', 'af-42'],
   },
   {
     id: 'tp-14',
@@ -185,6 +198,7 @@ export const TEACHER_PAGE_NOTES: TeacherPageNote[] = [
     keywords: ['实事求是', '群众路线', '独立自主', '基本点', '精髓', '一切从实际出发，理论联系实际，坚持在实践中检验真理和发展真理', '没有调查，没有发言权'],
     examTip: '严格区分：活的灵魂（实群独）vs 三大法宝（统武党）；毛泽东思想精髓=实事求是，邓小平理论精髓=解放思想、实事求是。',
     relatedKpId: 4,
+    relatedQuestionIds: ['real-05', 'real-42', 'real-53', 'real-54', 'mock-11', 'self-06', 'self-42'],
   },
   {
     id: 'tp-15',
@@ -198,6 +212,7 @@ export const TEACHER_PAGE_NOTES: TeacherPageNote[] = [
     examTip: '老师高频判断提示：陈云的“三个主体、三个补充”、周恩来等人的理论成果属于毛泽东思想组成部分！',
     multiTag: '高频判断',
     relatedKpId: 3,
+    relatedQuestionIds: ['real-52', 'real-56', 'af-57'],
   },
 
   // ==================== 第二章 新民主主义革命理论（P40–P66，全卷分值最高） ====================
@@ -212,6 +227,7 @@ export const TEACHER_PAGE_NOTES: TeacherPageNote[] = [
     keywords: ['帝国主义和中华民族的矛盾', '封建主义和人民大众的矛盾', '最主要的矛盾', '推翻帝国主义、封建主义和官僚资本主义的统治'],
     examTip: '单选问“最主要的矛盾”必选“帝国主义和中华民族的矛盾”。',
     relatedKpId: 5,
+    relatedQuestionIds: ['real-41', 'mock-38', 'mock-66'],
   },
   {
     id: 'tp-17',
@@ -224,6 +240,7 @@ export const TEACHER_PAGE_NOTES: TeacherPageNote[] = [
     keywords: ['不是无产阶级社会主义革命', '新式的、特殊的资产阶级民主主义革命'],
     examTip: '不要看到“无产阶级领导”就误选社会主义革命！性质是资产阶级民主主义革命，前途才是社会主义。',
     relatedKpId: 7,
+    relatedQuestionIds: ['real-09', 'mock-57', 'self-09'],
   },
   {
     id: 'tp-18',
@@ -237,6 +254,7 @@ export const TEACHER_PAGE_NOTES: TeacherPageNote[] = [
     examTip: '【老师连说三遍必考大坑】1949 年成立的新中国既不是无产阶级专政，也不是社会主义国家！（直到 1956 年底才进入社会主义社会）',
     multiTag: '连讲三遍',
     relatedKpId: 8,
+    relatedQuestionIds: ['real-17', 'af-17', 'af-51', 'mock-16', 'self-16', 'self-17'],
   },
   {
     id: 'tp-19',
@@ -250,6 +268,7 @@ export const TEACHER_PAGE_NOTES: TeacherPageNote[] = [
     examTip: '【对照PDF补全】老师念总路线时略去了后半句“反对这个这个这个”，此处已完整补全，并加上 1939 首次提出概念与“分清敌友”首要问题。',
     multiTag: 'PDF补全原文',
     relatedKpId: 6,
+    relatedQuestionIds: ['mock-26', 'mock-86', 'self-63', 'real-57'],
   },
   {
     id: 'tp-20',
@@ -263,6 +282,7 @@ export const TEACHER_PAGE_NOTES: TeacherPageNote[] = [
     examTip: '多选 4 选 4！注意包含民族资产阶级，但绝对不包含官僚资产阶级。',
     multiTag: '多选4选4',
     relatedKpId: 7,
+    relatedQuestionIds: ['real-15', 'af-46', 'mock-03', 'mock-43', 'self-13', 'self-44', 'self-61'],
   },
   {
     id: 'tp-21',
@@ -275,6 +295,7 @@ export const TEACHER_PAGE_NOTES: TeacherPageNote[] = [
     keywords: ['无产阶级的领导权', '中心问题', '核心问题', '根本标志', '掌握在无产阶级手中还是掌握在资产阶级手中'],
     examTip: '老师特别提醒勿与“农民问题（基本问题）”混淆！看到“中心/核心问题”或“新旧革命根本标志”秒选无产阶级领导权。',
     relatedKpId: 7,
+    relatedQuestionIds: ['real-13', 'real-14', 'real-64', 'mock-09', 'mock-12', 'self-08', 'self-11'],
   },
   {
     id: 'tp-22',
@@ -288,6 +309,7 @@ export const TEACHER_PAGE_NOTES: TeacherPageNote[] = [
     examTip: '【对照PDF补全】老师在录音里提问“依靠什么、团结什么、消灭什么”直接留白，此处已按 P53 完整还原！同时牢记：地主土地归“农民”，官僚资本归“新民主主义国家”。',
     multiTag: 'PDF补全留白',
     relatedKpId: 34,
+    relatedQuestionIds: ['real-44', 'real-71', 'af-19', 'af-76', 'mock-19', 'mock-44', 'mock-52'],
   },
   {
     id: 'tp-23',
@@ -301,6 +323,7 @@ export const TEACHER_PAGE_NOTES: TeacherPageNote[] = [
     examTip: '多选 4 选 3 必考！务必排除“革命的”“进步的”等凑数干扰项。',
     multiTag: '多选4选3',
     relatedKpId: 8,
+    relatedQuestionIds: ['real-12', 'af-77', 'mock-33', 'self-19', 'self-66'],
   },
   {
     id: 'tp-24',
@@ -314,6 +337,7 @@ export const TEACHER_PAGE_NOTES: TeacherPageNote[] = [
     examTip: '一字辨析：农民问题=基本问题，土地革命=基本内容，武装斗争=主要形式，根据地=战略阵地！',
     multiTag: '录音新增',
     relatedKpId: 34,
+    relatedQuestionIds: ['af-18'],
   },
   {
     id: 'tp-25',
@@ -327,6 +351,7 @@ export const TEACHER_PAGE_NOTES: TeacherPageNote[] = [
     examTip: '【对照PDF补全】老师上课略念了第二个联盟表述，此处按 P60 逐字补齐！单选问“统一战线的基础/最基本最主要联盟”必选第一个（工农联盟）。',
     multiTag: 'PDF补全原文',
     relatedKpId: 34,
+    relatedQuestionIds: ['af-20', 'af-47'],
   },
   {
     id: 'tp-26',
@@ -340,6 +365,7 @@ export const TEACHER_PAGE_NOTES: TeacherPageNote[] = [
     examTip: '【老师强调限定词大坑】必须是“唯一宗旨”！如果题干写成“基本宗旨”或“主要宗旨”直接判错！',
     multiTag: '一字定对错',
     relatedKpId: 35,
+    relatedQuestionIds: ['af-21', 'af-53'],
   },
   {
     id: 'tp-27',
@@ -353,6 +379,7 @@ export const TEACHER_PAGE_NOTES: TeacherPageNote[] = [
     examTip: '【录音核对补漏】老师在第二章结束时明确勾画 P66 思考题 1、2 题，这两大主干串联了第二章几乎所有高频客观题！',
     multiTag: '录音补漏',
     relatedKpId: 8,
+    relatedQuestionIds: ['real-17', 'real-44', 'real-12', 'af-14', 'af-15', 'mock-26'],
   },
 
   // ==================== 第三章 社会主义改造理论（P67–P87） ====================
@@ -367,6 +394,7 @@ export const TEACHER_PAGE_NOTES: TeacherPageNote[] = [
     keywords: ['不是一个独立的社会形态', '过渡性社会形态', '社会主义性质的国营经济', '半社会主义性质的合作社经济', '农民和手工业者的个体经济', '私人资本主义经济', '国家资本主义经济'],
     examTip: '老师强调性质与名称必须严格一一对应，切勿把合作社经济错配成完全社会主义性质！',
     relatedKpId: 11,
+    relatedQuestionIds: ['real-65', 'af-79', 'mock-29', 'mock-84', 'self-69'],
   },
   {
     id: 'tp-29',
@@ -380,6 +408,7 @@ export const TEACHER_PAGE_NOTES: TeacherPageNote[] = [
     examTip: '【对照PDF补全】按 PDF P70 底–P72 补齐总路线和总任务一字不差原文！记住“一化”是主体，以及老师会议代码 7.4（七届四中全会批准总路线）！',
     multiTag: 'PDF补全原文',
     relatedKpId: 12,
+    relatedQuestionIds: ['real-18', 'real-61', 'af-23', 'af-68', 'af-80', 'mock-04', 'mock-67', 'self-47'],
   },
   {
     id: 'tp-30',
@@ -393,6 +422,7 @@ export const TEACHER_PAGE_NOTES: TeacherPageNote[] = [
     examTip: '老师直接勾画本节第一句，单选/判断问“三大改造中哪一项首先进行”秒选农业！',
     multiTag: '录音新增',
     relatedKpId: 36,
+    relatedQuestionIds: ['af-24', 'af-82', 'real-66'],
   },
   {
     id: 'tp-31',
@@ -406,6 +436,7 @@ export const TEACHER_PAGE_NOTES: TeacherPageNote[] = [
     examTip: '切勿与资本主义工商业的“和平赎买”混搭！农业、手工业=自愿互利；工商业=和平赎买。',
     multiTag: '录音新增',
     relatedKpId: 36,
+    relatedQuestionIds: ['af-25', 'af-82', 'af-61'],
   },
   {
     id: 'tp-32',
@@ -419,6 +450,7 @@ export const TEACHER_PAGE_NOTES: TeacherPageNote[] = [
     examTip: '【对照PDF补全】补全方针与三步精确性质！老师点名考多选 4 选 3，勿与农业“互助组/初级社/高级社”混淆。',
     multiTag: '多选4选3',
     relatedKpId: 36,
+    relatedQuestionIds: ['af-44'],
   },
   {
     id: 'tp-33',
@@ -432,6 +464,7 @@ export const TEACHER_PAGE_NOTES: TeacherPageNote[] = [
     examTip: '【对照PDF补全】老师连划 4 页！补全“四马分肥”具体四项及全行业公私合营“定股定息”；特别强调：“和平赎买”单指资本主义工商业！',
     multiTag: '核心多选',
     relatedKpId: 14,
+    relatedQuestionIds: ['real-19', 'real-20', 'af-26', 'af-45', 'af-61'],
   },
   {
     id: 'tp-34',
@@ -445,6 +478,7 @@ export const TEACHER_PAGE_NOTES: TeacherPageNote[] = [
     examTip: '【老师警告错一字即错】必须是“基本完成”，绝对不是“彻底完成”！',
     multiTag: '一字定对错',
     relatedKpId: 11,
+    relatedQuestionIds: ['af-52', 'mock-55'],
   },
   {
     id: 'tp-35',
@@ -458,6 +492,7 @@ export const TEACHER_PAGE_NOTES: TeacherPageNote[] = [
     examTip: '【对照PDF补全】老师直接报出考点“我国的第一部宪法是五四宪法”，同时按 P87 补全其确立的国体与政体。',
     multiTag: '录音新增',
     relatedKpId: 36,
+    relatedQuestionIds: ['af-27', 'af-69'],
   },
 
   // ==================== 第四章 社会主义建设道路初步探索（P98–P107） ====================
@@ -472,6 +507,7 @@ export const TEACHER_PAGE_NOTES: TeacherPageNote[] = [
     keywords: ['矛盾是普遍存在的', '同样充满着矛盾', '生产关系和生产力之间的矛盾', '上层建筑和经济基础之间的矛盾', '非对抗性的矛盾', '经过社会主义制度本身'],
     examTip: '两句连着考判断：①社会主义社会同样存在矛盾；②基本矛盾是非对抗性的，可经社会主义制度本身解决。',
     relatedKpId: 16,
+    relatedQuestionIds: ['real-67', 'af-28', 'af-70'],
   },
   {
     id: 'tp-37',
@@ -485,6 +521,7 @@ export const TEACHER_PAGE_NOTES: TeacherPageNote[] = [
     examTip: '【对照PDF补全】老师在 P99 口头略念成“人民对于这个这个的需要”，此处一字不差还原！记住会议代码 8.1（党的八大）。',
     multiTag: '必考会议',
     relatedKpId: 37,
+    relatedQuestionIds: ['real-70', 'af-29'],
   },
   {
     id: 'tp-38',
@@ -497,6 +534,7 @@ export const TEACHER_PAGE_NOTES: TeacherPageNote[] = [
     keywords: ['敌我矛盾', '人民内部矛盾', '分清敌我', '分清是非', '专政和民主', '团结—批评—团结'],
     examTip: '别记反：敌我=分敌我+专政；人民内部=分是非+民主+政治思想领域“团结—批评—团结”。',
     relatedKpId: 16,
+    relatedQuestionIds: ['real-22', 'real-23', 'real-72', 'af-30', 'af-31', 'mock-05', 'mock-64'],
   },
   {
     id: 'tp-39',
@@ -510,6 +548,7 @@ export const TEACHER_PAGE_NOTES: TeacherPageNote[] = [
     examTip: '【老师原声重点提醒多选 4 选 4】老师对着书勾画的是 1954 首次构想版（有“交通运输业”，无科技、无文化！）；考试审清题干问的是 1954 首提还是 1964 定型！',
     multiTag: '多选4选4',
     relatedKpId: 37,
+    relatedQuestionIds: ['af-43', 'af-83'],
   },
   {
     id: 'tp-40',
@@ -523,6 +562,7 @@ export const TEACHER_PAGE_NOTES: TeacherPageNote[] = [
     examTip: '【老师警告极易记错】绝不是新中国一成立就提和平统一！逻辑顺序：先“武力解放台湾” → 朝鲜战争后改为“和平解放台湾”！',
     multiTag: '逻辑大坑',
     relatedKpId: 37,
+    relatedQuestionIds: ['af-32', 'af-62'],
   },
 
   // ==================== 第五～八章 中特理论体系（P119–P261/264，越往后题越少） ====================
@@ -537,6 +577,7 @@ export const TEACHER_PAGE_NOTES: TeacherPageNote[] = [
     keywords: ['20 世纪 70 年代', '和平与发展', '21 世纪', '仍然是时代主题'],
     examTip: '前后串联记忆：19 世纪末 20 世纪初=战争与革命；20 世纪 70 年代至今=和平与发展。',
     relatedKpId: 19,
+    relatedQuestionIds: ['real-24', 'af-72', 'mock-72'],
   },
   {
     id: 'tp-42',
@@ -549,6 +590,7 @@ export const TEACHER_PAGE_NOTES: TeacherPageNote[] = [
     keywords: ['党的十八大以来', '世界百年未有之大变局'],
     examTip: '老师特别提醒时间界线：这是“党的十八大以来”的提法，绝不能选“改革开放之初”！',
     relatedKpId: 38,
+    relatedQuestionIds: ['af-33', 'af-85'],
   },
   {
     id: 'tp-43',
@@ -562,6 +604,7 @@ export const TEACHER_PAGE_NOTES: TeacherPageNote[] = [
     examTip: '【老师点名副词大坑】必须是“彻底否定”，不是“基本否定”！（与三大改造“基本完成”反向对照记忆）',
     multiTag: '一字定对错',
     relatedKpId: 38,
+    relatedQuestionIds: ['af-63'],
   },
   {
     id: 'tp-44',
@@ -574,6 +617,7 @@ export const TEACHER_PAGE_NOTES: TeacherPageNote[] = [
     keywords: ['1992 年初', '南方谈话', '解放生产力，发展生产力', '消灭剥削，消除两极分化', '最终达到共同富裕'],
     examTip: '记牢年份“1992 年南方谈话（九二南巡）”及五句话完整顺序（在 2023 版 PDF 中分别见于 P136 分号处与 P152）。',
     relatedKpId: 20,
+    relatedQuestionIds: ['real-46', 'real-81', 'af-87', 'mock-31', 'mock-75', 'self-32', 'self-82'],
   },
   {
     id: 'tp-45',
@@ -587,6 +631,7 @@ export const TEACHER_PAGE_NOTES: TeacherPageNote[] = [
     examTip: '老师点名考多选 4 选 2：只有“解放思想”和“实事求是”，排除“拨乱反正”等干扰项！',
     multiTag: '多选4选2',
     relatedKpId: 20,
+    relatedQuestionIds: ['real-26', 'af-49'],
   },
   {
     id: 'tp-46',
@@ -600,6 +645,7 @@ export const TEACHER_PAGE_NOTES: TeacherPageNote[] = [
     examTip: '【对照PDF补全】老师在录音里把基本路线目标和四项基本原则全部略念为“这个这个”，此处已按 P159–P161 一字不差补全！两个基本点考 4 选 2，四项基本原则考 4 选 4！',
     multiTag: 'PDF补全+多选',
     relatedKpId: 22,
+    relatedQuestionIds: ['real-33', 'real-76', 'af-48', 'mock-15', 'mock-74', 'mock-88', 'self-34', 'self-85'],
   },
   {
     id: 'tp-47',
@@ -613,6 +659,7 @@ export const TEACHER_PAGE_NOTES: TeacherPageNote[] = [
     examTip: '【对照PDF补全】补全教材 P164 战略图每一步具体指标！老师专门提醒：没有“2035 年”！（2035 是新时代战略目标）',
     multiTag: 'PDF补全原文',
     relatedKpId: 39,
+    relatedQuestionIds: ['af-38', 'af-86'],
   },
   {
     id: 'tp-48',
@@ -626,6 +673,7 @@ export const TEACHER_PAGE_NOTES: TeacherPageNote[] = [
     examTip: '老师原声错题示范：“改革开放一开始面向社会主义阵营/非资本主义国家开放”——错！不管什么制度，对所有国家开放！',
     multiTag: '高频判断',
     relatedKpId: 24,
+    relatedQuestionIds: ['af-64', 'real-48', 'real-77', 'mock-78'],
   },
   {
     id: 'tp-49',
@@ -639,6 +687,7 @@ export const TEACHER_PAGE_NOTES: TeacherPageNote[] = [
     examTip: '老师重点警告张冠李戴！十二届三中才有“有计划的商品经济”（不是十一届三中）；不能反说成“市场调节国家”！',
     multiTag: '必考会议',
     relatedKpId: 25,
+    relatedQuestionIds: ['af-34', 'af-35', 'af-36', 'af-56', 'af-67', 'real-32', 'real-47'],
   },
   {
     id: 'tp-50',
@@ -651,6 +700,7 @@ export const TEACHER_PAGE_NOTES: TeacherPageNote[] = [
     keywords: ['1979 年元旦', '《告台湾同胞书》', '争取祖国和平统一的大政方针'],
     examTip: '四选一文献题直接秒选《告台湾同胞书》，并注意措辞是“争取”和平统一。',
     relatedKpId: 26,
+    relatedQuestionIds: ['af-37'],
   },
   {
     id: 'tp-51',
@@ -664,6 +714,7 @@ export const TEACHER_PAGE_NOTES: TeacherPageNote[] = [
     examTip: '老师原声举例判断大坑：把港澳说成国内战争遗留问题——错！两者性质绝不可互换！',
     multiTag: '高频判断',
     relatedKpId: 26,
+    relatedQuestionIds: ['af-65', 'af-66', 'mock-61', 'self-40', 'self-87', 'real-34'],
   },
   {
     id: 'tp-52',
@@ -676,6 +727,7 @@ export const TEACHER_PAGE_NOTES: TeacherPageNote[] = [
     keywords: ['改革开放和社会主义现代化建设的总设计师', '什么是社会主义、怎样建设社会主义', '首要的基本的理论问题'],
     examTip: '两大经典送分单选，注意不同印次页码差 1 页，不要选错领导人或与后两章回答问题混掉。',
     relatedKpId: 20,
+    relatedQuestionIds: ['real-27', 'af-39', 'af-88', 'mock-06', 'self-31', 'self-81'],
   },
   {
     id: 'tp-53',
@@ -689,6 +741,7 @@ export const TEACHER_PAGE_NOTES: TeacherPageNote[] = [
     examTip: '【对照PDF补全】老师录音略念了后两句标题并因印次偏了 2 页，此处按 PDF P191/194/198/226 一字不差还原！',
     multiTag: 'PDF补全原文',
     relatedKpId: 27,
+    relatedQuestionIds: ['real-36', 'real-38', 'real-80', 'af-89', 'mock-49', 'mock-68', 'self-88'],
   },
   {
     id: 'tp-54',
@@ -702,5 +755,6 @@ export const TEACHER_PAGE_NOTES: TeacherPageNote[] = [
     examTip: '【对照PDF关键发现】老师在录音结尾直接跳读四句！教材 P261 小结简写“第一要义是发展/核心是以人为本”，P228/232 节标题全写“推动经济社会发展/核心立场”，两种原话真题均出现，牢记口诀“发人全统”秒杀！',
     multiTag: 'PDF补全+双表述',
     relatedKpId: 29,
+    relatedQuestionIds: ['real-37', 'real-39', 'real-40', 'real-49', 'real-82', 'af-90'],
   },
 ];

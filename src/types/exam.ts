@@ -66,8 +66,8 @@ export interface AudioPhilosophyItem {
 }
 
 export interface TeacherPageNote {
-  id: string; // 如 tp-01 .. tp-53
-  order: number; // 1..53
+  id: string; // 如 tp-01 .. tp-54
+  order: number; // 1..54
   page: string; // 如 "P1", "P18 / P44"
   part: 'mao' | 'zhongte'; // 毛思想(占90%-95%) vs 中特部分(5%-10%)
   chapterCode: string; // 导论 / 第一章 .. 第八章
@@ -76,7 +76,8 @@ export interface TeacherPageNote {
   keywords: string[]; // 支持挖空背诵的关键词
   examTip: string; // 老师原声提醒的考法与一字大坑
   multiTag?: string; // 如 "多选4选4" / "连讲三遍" / "一字定对错"
-  relatedKpId?: number; // 关联到核心考点编号，便于跳转查真题
+  relatedKpId?: number; // 关联到核心考点编号
+  relatedQuestionIds: string[]; // 精确对应本条单页考点的真题/押题 ID 白名单
 }
 
 export interface AudioSprintData {

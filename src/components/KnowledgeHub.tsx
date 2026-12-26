@@ -310,7 +310,7 @@ export const KnowledgeHub: React.FC<KnowledgeHubProps> = ({
               想专攻老师 92 分钟原声划的重点（P1→P261/264 逐页勾画 + PDF 补全原句 + 三大押题清单）？
             </div>
             <div className="text-xs text-[#7F1D1D]/80">
-              已单独拆分为顶部独立一栏「老师重点」，支持逐页打卡背诵与一键挖空自测
+              已单独拆分为独立一栏「老师重点」，支持逐页打卡背诵与一键挖空自测
             </div>
           </div>
         </div>

@@ -14,7 +14,7 @@ import {
   Sparkles,
   Zap,
 } from 'lucide-react';
-import { ALL_PAPERS, ALL_QUESTIONS } from '../data';
+import { ALL_PAPERS, QUESTION_MAP } from '../data';
 import { AUDIO_SPRINT_DATA, QUALIFIER_TABLES } from '../data/knowledgeBase';
 import { TEACHER_PAGE_NOTES } from '../data/teacherNotes';
 import { ExamPaper, TeacherPageNote } from '../types/exam';
@@ -70,17 +70,6 @@ export const TeacherFocus: React.FC<TeacherFocusProps> = ({
   const checkedCount = checkedNoteIds.length;
   const progressPct = Math.round((checkedCount / TEACHER_PAGE_NOTES.length) * 100);
 
-  const questionsByKp = useMemo(() => {
-    const map: Record<number, typeof ALL_QUESTIONS> = {};
-    for (const q of ALL_QUESTIONS) {
-      for (const kpId of q.knowledgeIds) {
-        if (!map[kpId]) map[kpId] = [];
-        map[kpId].push(q);
-      }
-    }
-    return map;
-  }, []);
-
   const filteredNotes = useMemo(() => {
     const q = query.trim().toLowerCase();
     return TEACHER_PAGE_NOTES.filter((n) => {
@@ -112,7 +101,9 @@ export const TeacherFocus: React.FC<TeacherFocusProps> = ({
   const renderPageNoteCard = (note: TeacherPageNote) => {
     const isChecked = checkedNoteIds.includes(note.id);
     const isCardRevealed = Boolean(revealedCardIds[note.id]);
-    const relQs = note.relatedKpId ? (questionsByKp[note.relatedKpId] ?? []).slice(0, 6) : [];
+    const relQs = note.relatedQuestionIds
+      .map((qid) => QUESTION_MAP[qid])
+      .filter((q): q is NonNullable<typeof q> => Boolean(q));
     const isExpanded = expandedNoteId === note.id;
 
     return (
@@ -226,8 +217,8 @@ export const TeacherFocus: React.FC<TeacherFocusProps> = ({
               className="cursor-pointer text-xs font-semibold text-[#1E3A5F] hover:underline"
             >
               {isExpanded
-                ? '收起对应真题/押题 ▲'
-                : `刷该页对应真题/押题（展示 ${relQs.length} 题）▼`}
+                ? '收起本条对应真题/押题 ▲'
+                : `刷本条对应真题/押题（共 ${relQs.length} 题）▼`}
             </button>
             {isExpanded && (
               <div className="mt-2.5 space-y-2.5">

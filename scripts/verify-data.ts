@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { ALL_PAPERS, ALL_QUESTIONS, generateRandomExam, gradeExam, isAnswerCorrect } from '../src/data';
+import { ALL_PAPERS, ALL_QUESTIONS, QUESTION_MAP, generateRandomExam, gradeExam, isAnswerCorrect } from '../src/data';
 import { AUDIO_SPRINT_DATA, CHAPTERS, KNOWLEDGE_POINTS } from '../src/data/knowledgeBase';
 import { TEACHER_PAGE_NOTES } from '../src/data/teacherNotes';
 
@@ -60,6 +60,15 @@ TEACHER_PAGE_NOTES.forEach((n, idx) => {
   if (n.relatedKpId !== undefined) {
     assert.ok(validKpIds.has(n.relatedKpId), `老师逐页重点关联考点无效: ${n.id} -> ${n.relatedKpId}`);
   }
+  assert.ok(n.relatedQuestionIds.length > 0, `老师逐页重点缺少精确题目白名单: ${n.id}`);
+  assert.equal(
+    new Set(n.relatedQuestionIds).size,
+    n.relatedQuestionIds.length,
+    `老师逐页重点存在重复题目 ID: ${n.id}`
+  );
+  for (const qid of n.relatedQuestionIds) {
+    assert.ok(Boolean(QUESTION_MAP[qid]), `老师逐页重点引用了不存在的题目 ID: ${n.id} -> ${qid}`);
+  }
 });
 
 console.log('2. 校验 4 套完整试卷共 360 题结构与满分 100 分...');
@@ -81,6 +90,10 @@ for (const paper of ALL_PAPERS) {
     assert.ok(!seenIds.has(q.id), `重复题目 ID: ${q.id}`);
     seenIds.add(q.id);
     assert.ok(q.stem.trim().length > 3, `题干过短: ${q.id}`);
+    assert.ok(
+      !/[（(][\s\u3000]*[√×xXa-dA-D]+[\s\u3000]*[）)]/.test(q.stem),
+      `题干括号残留答案标记: ${q.id} -> ${q.stem}`
+    );
     assert.ok(q.explanation.trim().length > 5, `解析缺失: ${q.id}`);
     assert.ok(validChapterIds.has(q.chapterId), `章节无效: ${q.id} -> ${q.chapterId}`);
     for (const kpId of q.knowledgeIds) {
