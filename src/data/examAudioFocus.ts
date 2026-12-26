@@ -1426,7 +1426,7 @@ const questions: Question[] = [
     stem: '科学发展观进一步回答了什么是社会主义、怎样建设社会主义和建设什么样的党、怎样建设党的问题，创造性地回答了新形势下实现什么样的发展、怎样发展等重大问题。（ ）',
     options: judgeOptions,
     answer: ['T'],
-    explanation: '正确！教材 P261（老师勾画原句）。',
+    explanation: '正确！教材 P259（录音口播 P261）原句，体现了中特理论体系三大成果“一个叠加一个”的递进回答结构：邓小平回答社会主义问题，三个代表叠加建党问题，科学发展观再叠加发展问题。',
     chapterId: 'ch8',
     knowledgeIds: [29],
     sourceLabel: '老师原声押题卷 · 判断90',

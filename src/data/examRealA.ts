@@ -632,7 +632,7 @@ const questions: Question[] = [
       { key: 'D', text: '和平' },
     ],
     answer: ['C'],
-    explanation: '江泽民强调，发展是党执政兴国的第一要务。',
+    explanation: '江泽民强调“发展是党执政兴国的第一要务”；注意与另外两个易混表述区分：邓小平提出“发展才是硬道理”，科学发展观提出“第一要义是推动经济社会发展”。',
     chapterId: 'ch7',
     knowledgeIds: [28],
     sourceLabel: '广工 2026-2027(1) 期末真题 A 卷',

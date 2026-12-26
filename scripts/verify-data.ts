@@ -94,7 +94,16 @@ for (const paper of ALL_PAPERS) {
       !/[（(][\s\u3000]*[√×xXa-dA-D]+[\s\u3000]*[）)]/.test(q.stem),
       `题干括号残留答案标记: ${q.id} -> ${q.stem}`
     );
-    assert.ok(q.explanation.trim().length > 5, `解析缺失: ${q.id}`);
+    assert.ok(q.explanation.trim().length >= 24, `解析过短不够具体: ${q.id} (${q.explanation.trim().length}字)`);
+    for (const bad of [
+      '可点击下方关联考点',
+      '本题表述错误（注意核对',
+      '本题表述正确。可点击',
+      '请结合对应考点原文与关键词加深记忆',
+      '多选题须完全选对才计 2 分。',
+    ]) {
+      assert.ok(!q.explanation.includes(bad), `解析存在敷衍模板文案: ${q.id} -> ${bad}`);
+    }
     assert.ok(validChapterIds.has(q.chapterId), `章节无效: ${q.id} -> ${q.chapterId}`);
     for (const kpId of q.knowledgeIds) {
       assert.ok(validKpIds.has(kpId), `考点 ID 无效: ${q.id} -> ${kpId}`);
