@@ -40,7 +40,7 @@ export const TeacherFocus: React.FC<TeacherFocusProps> = ({
   const [query, setQuery] = useState('');
   const [clozeMode, setClozeMode] = useState(false);
   const [revealedCardIds, setRevealedCardIds] = useState<Record<string, boolean>>({});
-  const [expandedNoteId, setExpandedNoteId] = useState<string | null>(null);
+  const [expandedNoteIds, setExpandedNoteIds] = useState<Record<string, boolean>>({});
   const [maskSprint, setMaskSprint] = useState(false);
   const [revealedSprint, setRevealedSprint] = useState<Record<string, boolean>>({});
   const [maskTraps, setMaskTraps] = useState(false);
@@ -104,7 +104,7 @@ export const TeacherFocus: React.FC<TeacherFocusProps> = ({
     const relQs = note.relatedQuestionIds
       .map((qid) => QUESTION_MAP[qid])
       .filter((q): q is NonNullable<typeof q> => Boolean(q));
-    const isExpanded = expandedNoteId === note.id;
+    const isExpanded = Boolean(expandedNoteIds[note.id]);
 
     return (
       <article
@@ -213,7 +213,10 @@ export const TeacherFocus: React.FC<TeacherFocusProps> = ({
         {relQs.length > 0 && (
           <div className="mt-2.5 border-t border-[#F2ECE3] pt-2.5">
             <button
-              onClick={() => setExpandedNoteId(isExpanded ? null : note.id)}
+              type="button"
+              onClick={() =>
+                setExpandedNoteIds((prev) => ({ ...prev, [note.id]: !prev[note.id] }))
+              }
               className="cursor-pointer text-xs font-semibold text-[#1E3A5F] hover:underline"
             >
               {isExpanded

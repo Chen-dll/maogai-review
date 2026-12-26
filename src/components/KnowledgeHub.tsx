@@ -49,7 +49,7 @@ export const KnowledgeHub: React.FC<KnowledgeHubProps> = ({
   const [revealedKpIds, setRevealedKpIds] = useState<Record<number, boolean>>({});
   const [maskAnswers, setMaskAnswers] = useState(false);
   const [revealedRows, setRevealedRows] = useState<Record<string, boolean>>({});
-  const [expandedQuestionsKp, setExpandedQuestionsKp] = useState<number | null>(null);
+  const [expandedKpIds, setExpandedKpIds] = useState<Record<number, boolean>>({});
 
   useEffect(() => {
     setTab(initialTab);
@@ -108,7 +108,7 @@ export const KnowledgeHub: React.FC<KnowledgeHubProps> = ({
     const chapter = CHAPTERS.find((c) => c.id === kp.chapterId);
     const mastered = masteredIds.includes(kp.id);
     const relQs = relatedQuestionsMap[kp.id] ?? [];
-    const showRelQs = expandedQuestionsKp === kp.id;
+    const showRelQs = Boolean(expandedKpIds[kp.id]);
     const isFocused = focusKnowledgeId === kp.id;
 
     return (
@@ -230,7 +230,10 @@ export const KnowledgeHub: React.FC<KnowledgeHubProps> = ({
         {relQs.length > 0 && (
           <div className="mt-3 border-t border-[#F2ECE3] pt-3">
             <button
-              onClick={() => setExpandedQuestionsKp(showRelQs ? null : kp.id)}
+              type="button"
+              onClick={() =>
+                setExpandedKpIds((prev) => ({ ...prev, [kp.id]: !prev[kp.id] }))
+              }
               className="cursor-pointer text-xs font-semibold text-[#1E3A5F] hover:underline"
             >
               {showRelQs ? '收起关联真题 ▲' : `查看该考点对应真题/模拟题（${relQs.length} 题）▼`}
